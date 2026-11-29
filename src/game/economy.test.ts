@@ -136,7 +136,7 @@ describe('franchiseBonus', () => {
     const grown = {
       ...franchise,
       martsOwned: 3,
-      registerUpgrades: ['secondTill' as const],
+      registerUpgrades: ['registerUpgrade1' as const],
       achievements: { ...franchise.achievements, customersServed: 2, idleHands: 1 },
     }
 
@@ -163,7 +163,10 @@ describe('franchiseMultiplier', () => {
 
   it('ignores register upgrades', () => {
     expect(
-      franchiseMultiplier({ ...franchise, registerUpgrades: ['secondTill', 'meowthCoinCounter'] }),
+      franchiseMultiplier({
+        ...franchise,
+        registerUpgrades: ['registerUpgrade1', 'registerUpgrade2'],
+      }),
     ).toBe(1)
   })
 
@@ -180,8 +183,8 @@ describe('franchiseMultiplier', () => {
 describe('clickIncomeShare', () => {
   it.each([
     [[], 0.01],
-    [['secondTill'], 0.06],
-    [['secondTill', 'meowthCoinCounter', 'machopBagger'], 0.16],
+    [['registerUpgrade1'], 0.06],
+    [['registerUpgrade1', 'registerUpgrade2', 'registerUpgrade3'], 0.16],
   ] as const)('with %j is %d', (upgrades, expected) => {
     expect(clickIncomeShare([...upgrades])).toBeCloseTo(expected)
   })
@@ -190,8 +193,8 @@ describe('clickIncomeShare', () => {
 describe('clickSaleMultiplier', () => {
   it.each([
     [[], 1],
-    [['secondTill'], 2],
-    [['secondTill', 'meowthCoinCounter', 'machopBagger'], 8],
+    [['registerUpgrade1'], 2],
+    [['registerUpgrade1', 'registerUpgrade2', 'registerUpgrade3'], 8],
   ] as const)('with %j is ×%i', (upgrades, expected) => {
     expect(clickSaleMultiplier([...upgrades])).toBe(expected)
   })
@@ -210,7 +213,11 @@ describe('clickValue', () => {
   })
 
   it('doubles the sale and adds 5% of income per register upgrade', () => {
-    const upgraded = { ...franchise, producers: bikes, registerUpgrades: ['secondTill' as const] }
+    const upgraded = {
+      ...franchise,
+      producers: bikes,
+      registerUpgrades: ['registerUpgrade1' as const],
+    }
 
     expect(clickValue(upgraded)).toBeCloseTo(2 + 0.06 * 10)
   })
@@ -219,9 +226,9 @@ describe('clickValue', () => {
     const upgraded = {
       ...franchise,
       registerUpgrades: [
-        'secondTill' as const,
-        'meowthCoinCounter' as const,
-        'machopBagger' as const,
+        'registerUpgrade1' as const,
+        'registerUpgrade2' as const,
+        'registerUpgrade3' as const,
       ],
     }
 

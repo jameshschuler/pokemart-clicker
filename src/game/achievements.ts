@@ -130,6 +130,14 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Bumper Crop',
     'Kanto Breadbasket',
   ],
+  researchLab: [
+    'First Prototype',
+    'Lab Notebook',
+    'Peer Review',
+    'Silph Scope',
+    'Card Key',
+    'Master Ball',
+  ],
 }
 
 function producerOwned(producer: Producer): Achievement {

@@ -105,10 +105,21 @@ describe('loadGame repairs bad values', () => {
   })
 
   it.each([
-    ['upgrades from a location not open yet', 1, ['secondTill', 'machopBagger'], ['secondTill']],
-    ['upgrades that no longer exist', 1, ['secondTill', 'goldCard'], ['secondTill']],
-    ['the same upgrade twice', 1, ['secondTill', 'secondTill'], ['secondTill']],
-    ['a list that is not a list', 1, 'secondTill', []],
+    [
+      'upgrades from a location not open yet',
+      1,
+      ['registerUpgrade1', 'registerUpgrade3'],
+      ['registerUpgrade1'],
+    ],
+    ['upgrades that no longer exist', 1, ['registerUpgrade1', 'goldCard'], ['registerUpgrade1']],
+    [
+      'upgrades saved under their old ids',
+      1,
+      ['secondTill', 'registerUpgrade1'],
+      ['registerUpgrade1'],
+    ],
+    ['the same upgrade twice', 1, ['registerUpgrade1', 'registerUpgrade1'], ['registerUpgrade1']],
+    ['a list that is not a list', 1, 'registerUpgrade1', []],
   ])('drops %s from register upgrades', (_, martsOwned, registerUpgrades, expected) => {
     storeSave({ ...initialState(), martsOwned, registerUpgrades })
 

@@ -9,6 +9,16 @@ describe('register upgrades', () => {
     }
   })
 
+  it.each(REGISTER_UPGRADES.map((upgrade, index) => [index + 1, upgrade] as const))(
+    'numbers upgrade %i in cost order',
+    (number, upgrade) => {
+      expect(upgrade).toMatchObject({
+        id: `registerUpgrade${number}`,
+        name: `Register Upgrade ${number}`,
+      })
+    },
+  )
+
   it('lists upgrades in route order', () => {
     const routeIndex = (upgradeIndex: number) =>
       LOCATIONS.indexOf(locationById(REGISTER_UPGRADES[upgradeIndex].location))
@@ -38,52 +48,74 @@ describe('availableRegisterUpgrades', () => {
     availableRegisterUpgrades(owned, martsOwned).map((upgrade) => upgrade.id)
 
   it.each([
-    [[], 1, ['secondTill']],
-    [[], 2, ['secondTill', 'meowthCoinCounter', 'machopBagger']],
-    [['meowthCoinCounter'], 2, ['secondTill', 'machopBagger']],
-    [['secondTill'], 1, []],
-    [['secondTill', 'meowthCoinCounter', 'machopBagger'], 3, ['electricTill', 'receiptPrinter']],
+    [[], 1, ['registerUpgrade1']],
+    [[], 2, ['registerUpgrade1', 'registerUpgrade2', 'registerUpgrade3']],
+    [['registerUpgrade2'], 2, ['registerUpgrade1', 'registerUpgrade3']],
+    [['registerUpgrade1'], 1, []],
+    [
+      ['registerUpgrade1', 'registerUpgrade2', 'registerUpgrade3'],
+      3,
+      ['registerUpgrade4', 'registerUpgrade5'],
+    ],
     [
       [
-        'secondTill',
-        'meowthCoinCounter',
-        'machopBagger',
-        'electricTill',
-        'receiptPrinter',
-        'barcodeScanner',
+        'registerUpgrade1',
+        'registerUpgrade2',
+        'registerUpgrade3',
+        'registerUpgrade4',
+        'registerUpgrade5',
+        'registerUpgrade6',
       ],
       5,
-      ['creditCardMachine'],
+      ['registerUpgrade7'],
     ],
     [
       [
-        'secondTill',
-        'meowthCoinCounter',
-        'machopBagger',
-        'electricTill',
-        'receiptPrinter',
-        'barcodeScanner',
-        'creditCardMachine',
+        'registerUpgrade1',
+        'registerUpgrade2',
+        'registerUpgrade3',
+        'registerUpgrade4',
+        'registerUpgrade5',
+        'registerUpgrade6',
+        'registerUpgrade7',
       ],
       6,
-      ['expressLane', 'loyaltyStamps'],
+      ['registerUpgrade8', 'registerUpgrade9'],
     ],
     [
       [
-        'secondTill',
-        'meowthCoinCounter',
-        'machopBagger',
-        'electricTill',
-        'receiptPrinter',
-        'barcodeScanner',
-        'creditCardMachine',
-        'expressLane',
-        'loyaltyStamps',
-        'conveyorBelt',
-        'departmentCounter',
+        'registerUpgrade1',
+        'registerUpgrade2',
+        'registerUpgrade3',
+        'registerUpgrade4',
+        'registerUpgrade5',
+        'registerUpgrade6',
+        'registerUpgrade7',
+        'registerUpgrade8',
+        'registerUpgrade9',
+        'registerUpgrade10',
+        'registerUpgrade11',
       ],
       8,
-      ['chanseyCashier'],
+      ['registerUpgrade12'],
+    ],
+    [
+      [
+        'registerUpgrade1',
+        'registerUpgrade2',
+        'registerUpgrade3',
+        'registerUpgrade4',
+        'registerUpgrade5',
+        'registerUpgrade6',
+        'registerUpgrade7',
+        'registerUpgrade8',
+        'registerUpgrade9',
+        'registerUpgrade10',
+        'registerUpgrade11',
+        'registerUpgrade12',
+      ],
+      9,
+      ['registerUpgrade13', 'registerUpgrade14', 'registerUpgrade15'],
     ],
   ] as const)('with %j owned and %i locations offers %j', (owned, martsOwned, expected) => {
     expect(ids([...owned], martsOwned)).toEqual(expected)

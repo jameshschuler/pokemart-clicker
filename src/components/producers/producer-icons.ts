@@ -7,6 +7,7 @@ import {
   FlaskConicalIcon,
   HandIcon,
   type LucideIcon,
+  MicroscopeIcon,
   ShipIcon,
   TruckIcon,
   UserRoundIcon,
@@ -60,5 +61,9 @@ export const PRODUCER_ART: Record<ProducerId, ProducerArt> = {
   berryFarm: {
     icon: CherryIcon,
     tint: 'border-pink-300 bg-pink-50 text-pink-600 dark:border-pink-800 dark:bg-pink-950/40 dark:text-pink-400',
+  },
+  researchLab: {
+    icon: MicroscopeIcon,
+    tint: 'border-yellow-300 bg-yellow-50 text-yellow-700 dark:border-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-400',
   },
 }

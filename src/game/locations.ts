@@ -177,7 +177,7 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'saffron',
     name: 'Saffron City',
-    openCost: 150e9,
+    openCost: 200e9,
     requiredIncome: 600e6,
     stock: ['escapeRope', 'greatBall', 'revive', 'fullHeal', 'maxRepel', 'hyperPotion'],
   },
@@ -206,7 +206,7 @@ export const LOCATIONS: MartLocation[] = [
 ]
 
 /** Locations built on the franchise model so far; the rest open in later build steps. */
-export const PLAYABLE_LOCATIONS = 8
+export const PLAYABLE_LOCATIONS = 9
 
 const ROUTE_ORDER = new Map(LOCATIONS.map((location, index) => [location.id, index]))
 
