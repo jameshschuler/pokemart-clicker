@@ -1,28 +1,27 @@
 import { isLocationOpen, type LocationId } from './locations'
 
 export type RegisterUpgradeId =
-  | 'secondTill'
-  | 'meowthCoinCounter'
-  | 'machopBagger'
-  | 'electricTill'
-  | 'receiptPrinter'
-  | 'barcodeScanner'
-  | 'creditCardMachine'
-  | 'expressLane'
-  | 'loyaltyStamps'
-  | 'conveyorBelt'
-  | 'departmentCounter'
-  | 'chanseyCashier'
-  | 'silphCardReader'
-  | 'alakazamPriceCheck'
-  | 'machampBagger'
-  | 'porygonTablet'
-  | 'selfCheckout'
+  | 'registerUpgrade1'
+  | 'registerUpgrade2'
+  | 'registerUpgrade3'
+  | 'registerUpgrade4'
+  | 'registerUpgrade5'
+  | 'registerUpgrade6'
+  | 'registerUpgrade7'
+  | 'registerUpgrade8'
+  | 'registerUpgrade9'
+  | 'registerUpgrade10'
+  | 'registerUpgrade11'
+  | 'registerUpgrade12'
+  | 'registerUpgrade13'
+  | 'registerUpgrade14'
+  | 'registerUpgrade15'
+  | 'registerUpgrade16'
+  | 'registerUpgrade17'
 
 export interface RegisterUpgrade {
   id: RegisterUpgradeId
   name: string
-  description: string
   /** The location whose opening puts it on offer. */
   location: LocationId
   cost: number
@@ -30,121 +29,104 @@ export interface RegisterUpgrade {
 
 export const REGISTER_UPGRADES: RegisterUpgrade[] = [
   {
-    id: 'secondTill',
-    name: 'Second Till',
-    description: 'Two cash drawers, half the waiting.',
+    id: 'registerUpgrade1',
+    name: 'Register Upgrade 1',
     location: 'pallet',
     cost: 250,
   },
   {
-    id: 'meowthCoinCounter',
-    name: 'Meowth Coin Counter',
-    description: 'Meowth counts the change. Pay Day comes naturally.',
+    id: 'registerUpgrade2',
+    name: 'Register Upgrade 2',
     location: 'viridian',
     cost: 1_000,
   },
   {
-    id: 'machopBagger',
-    name: 'Machop Bagger',
-    description: 'A Machop bags every order while you ring it up.',
+    id: 'registerUpgrade3',
+    name: 'Register Upgrade 3',
     location: 'viridian',
     cost: 3_000,
   },
   {
-    id: 'electricTill',
-    name: 'Electric Till',
-    description: 'Retires the hand-crank register. A Pikachu keeps it charged.',
+    id: 'registerUpgrade4',
+    name: 'Register Upgrade 4',
     location: 'pewter',
     cost: 25_000,
   },
   {
-    id: 'receiptPrinter',
-    name: 'Receipt Printer',
-    description: 'Prints a receipt in a second. No more handwritten tickets.',
+    id: 'registerUpgrade5',
+    name: 'Register Upgrade 5',
     location: 'pewter',
     cost: 40_000,
   },
   {
-    id: 'barcodeScanner',
-    name: 'Barcode Scanner',
-    description: 'No more typing in prices by hand.',
+    id: 'registerUpgrade6',
+    name: 'Register Upgrade 6',
     location: 'cerulean',
     cost: 600_000,
   },
   {
-    id: 'creditCardMachine',
-    name: 'Credit Card Machine',
-    description: 'Takes cards, not just cash. Sailors off the S.S. Anne never carry cash.',
+    id: 'registerUpgrade7',
+    name: 'Register Upgrade 7',
     location: 'vermilion',
     cost: 15e6,
   },
   {
-    id: 'expressLane',
-    name: 'Express Lane',
-    description: 'Ten items or fewer. Trainers in a hurry love it.',
+    id: 'registerUpgrade8',
+    name: 'Register Upgrade 8',
     location: 'lavender',
     cost: 100e6,
   },
   {
-    id: 'loyaltyStamps',
-    name: 'Loyalty Stamps',
-    description: 'Every sale at the register earns a stamp, and regulars spend more.',
+    id: 'registerUpgrade9',
+    name: 'Register Upgrade 9',
     location: 'lavender',
     cost: 150e6,
   },
   {
-    id: 'conveyorBelt',
-    name: 'Conveyor Belt',
-    description: 'Items roll up to the till on their own.',
+    id: 'registerUpgrade10',
+    name: 'Register Upgrade 10',
     location: 'celadon',
     cost: 400e6,
   },
   {
-    id: 'departmentCounter',
-    name: 'Department Store Counter',
-    description: 'A long counter with four tills, straight out of Celadon.',
+    id: 'registerUpgrade11',
+    name: 'Register Upgrade 11',
     location: 'celadon',
     cost: 600e6,
   },
   {
-    id: 'chanseyCashier',
-    name: 'Chansey Cashier',
-    description: 'Chansey opens a second register. Nobody leaves without a smile.',
+    id: 'registerUpgrade12',
+    name: 'Register Upgrade 12',
     location: 'fuchsia',
     cost: 25e9,
   },
   {
-    id: 'silphCardReader',
-    name: 'Silph Card Reader',
-    description: 'Tap to pay. Silph Co. tech, mostly legal.',
+    id: 'registerUpgrade13',
+    name: 'Register Upgrade 13',
     location: 'saffron',
     cost: 200e9,
   },
   {
-    id: 'alakazamPriceCheck',
-    name: 'Alakazam Price Check',
-    description: 'Knows every price by heart. Price checks take no time at all.',
+    id: 'registerUpgrade14',
+    name: 'Register Upgrade 14',
     location: 'saffron',
     cost: 300e9,
   },
   {
-    id: 'machampBagger',
-    name: 'Machamp Bagger',
-    description: 'Machop evolved. Four arms, four bags at once.',
+    id: 'registerUpgrade15',
+    name: 'Register Upgrade 15',
     location: 'saffron',
     cost: 450e9,
   },
   {
-    id: 'porygonTablet',
-    name: 'Porygon Tablet',
-    description: 'The register is a tablet now. Porygon runs the software.',
+    id: 'registerUpgrade16',
+    name: 'Register Upgrade 16',
     location: 'cinnabar',
     cost: 1.5e12,
   },
   {
-    id: 'selfCheckout',
-    name: 'Self Checkout',
-    description: 'Trainers ring themselves up. Nobody steals a Potion. Probably.',
+    id: 'registerUpgrade17',
+    name: 'Register Upgrade 17',
     location: 'indigoPlateau',
     cost: 10e12,
   },
