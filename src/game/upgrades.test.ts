@@ -85,6 +85,24 @@ describe('availableRegisterUpgrades', () => {
       8,
       ['chanseyCashier'],
     ],
+    [
+      [
+        'secondTill',
+        'meowthCoinCounter',
+        'machopBagger',
+        'electricTill',
+        'receiptPrinter',
+        'barcodeScanner',
+        'creditCardMachine',
+        'expressLane',
+        'loyaltyStamps',
+        'conveyorBelt',
+        'departmentCounter',
+        'chanseyCashier',
+      ],
+      9,
+      ['silphCardReader', 'alakazamPriceCheck', 'machampBagger'],
+    ],
   ] as const)('with %j owned and %i locations offers %j', (owned, martsOwned, expected) => {
     expect(ids([...owned], martsOwned)).toEqual(expected)
   })

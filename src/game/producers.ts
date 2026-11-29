@@ -11,6 +11,7 @@ export type ProducerId =
   | 'factory'
   | 'tmWorkshop'
   | 'berryFarm'
+  | 'researchLab'
 
 export interface Producer {
   id: ProducerId
@@ -117,6 +118,15 @@ export const PRODUCERS: Producer[] = [
     location: 'fuchsia',
     baseCost: 20_000_000_000,
     salesPerSecond: 1_600_000,
+  },
+  {
+    id: 'researchLab',
+    name: 'Research Lab',
+    plural: 'Research Labs',
+    description: 'Develops new items alongside Silph Co.’s engineers.',
+    location: 'saffron',
+    baseCost: 150_000_000_000,
+    salesPerSecond: 10_000_000,
   },
 ]
 

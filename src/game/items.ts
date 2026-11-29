@@ -396,6 +396,7 @@ export const ITEMS: Item[] = [
     name: 'Hyper Potion',
     description: 'Restores 200 HP. Silph Co. ships them straight to your shelves.',
     price: 1_200,
+    stockCost: 60_000_000_000,
     sprite: 'hyper-potion',
   },
   {

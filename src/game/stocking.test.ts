@@ -124,6 +124,18 @@ describe('Fuchsia stock', () => {
   })
 })
 
+describe('Saffron stock', () => {
+  it('adds the Hyper Potion for ₽60B once Saffron opens', () => {
+    const offerIds = (martsOwned: number) =>
+      stockOffers(martsOwned, 1).map((stockOffer) => stockOffer.item.id)
+
+    expect(offerIds(8)).not.toContain('hyperPotion')
+    expect(stockOffers(9, 1).find((stockOffer) => stockOffer.item.id === 'hyperPotion')?.cost).toBe(
+      60e9,
+    )
+  })
+})
+
 describe('stockSections', () => {
   it('has only the franchise section before Celadon opens', () => {
     const sections = stockSections(stockOffers(6, 1), 1)

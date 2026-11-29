@@ -12,7 +12,7 @@ Pokémon Dollars (₽). Start with ₽0.
 
 **Naming:** the game says **location**, not town, for each stop on the route. Indigo Plateau isn't a town, and later regions add more places that aren't. Real names keep their own words (Pallet Town, Lavender Town).
 
-**Status:** build steps 1–3 done, and step 4 is underway: Pewter, Cerulean, Vermilion, Lavender, Celadon and Fuchsia are built. See "What's in the code now" at the end of this section. Where later sections talk about buying items, daily orders or order milestones, that's the old model, kept for reference until each part is rebuilt.
+**Status:** build steps 1–3 done, and step 4 is underway: Pewter, Cerulean, Vermilion, Lavender, Celadon, Fuchsia and Saffron are built. See "What's in the code now" at the end of this section. Where later sections talk about buying items, daily orders or order milestones, that's the old model, kept for reference until each part is rebuilt.
 
 **The idea.** You're building a **PokéMart franchise** across Kanto. You're the owner growing the brand, not the clerk behind one counter.
 
@@ -45,6 +45,7 @@ Ladder, cheap to expensive:
 | 8 | Factory | Makes the non-medicine goods: Poké Balls, Repels, Escape Ropes (built, Lavender) |
 | 9 | TM Workshop | Burns moves onto discs for the Department Store (built, Celadon) |
 | 10 | Berry Farm | Grows Berries for the marts, a new product line (built, Fuchsia) |
+| 11 | Research Lab | Develops new items with Silph Co. (built, Saffron) |
 
 Later slots are decided when their location is built.
 
@@ -91,7 +92,7 @@ Costs aim for a payback of a few minutes for someone clicking about 3 times a se
 1. Swap the Clerk for the **Flyer**, make producers franchise-wide, hide the catalog. Saves reset. (Done.)
 2. Viridian: opening the next location plus item upgrades (stock items to raise the sale value); the route map and catalog return.
 3. Register upgrades on the new model: ×2 click sale and +5% of income per click each, names back, several on offer by location. (Done.)
-4. The remaining locations, their items and the next producers, one location at a time. Pewter, Cerulean, Vermilion, Lavender, Celadon and Fuchsia are built.
+4. The remaining locations, their items and the next producers, one location at a time. Pewter, Cerulean, Vermilion, Lavender, Celadon, Fuchsia and Saffron are built.
 
 ### Step 2: Viridian (built)
 
@@ -253,13 +254,28 @@ Back to the usual pattern after Celadon. The sim (3 clicks a second) opens Fuchs
 |---|---|---|---|---|---|---|
 | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
 
+### Step 4g: Saffron (built)
+
+Saffron is Silph Co.'s home. The sim (3 clicks a second) opens Saffron at about 126 minutes, 18 after Fuchsia, and buys the first Research Lab about a minute later. Its three register upgrades go between 134 and 139 minutes.
+
+| | |
+|---|---|
+| Open cost | ₽200B |
+| Needs | ₽600M/s of income |
+| New item | Hyper Potion (FRLG ₽1,200, +120%), ₽60B to stock |
+| Register upgrades | Silph Card Reader, ₽200B; Alakazam Price Check, ₽300B; Machamp Bagger, ₽450B |
+| Producer 11 | Research Lab: ₽150B, 10M sales/s, Cookie Clicker's eleventh-step sales (its ₽1T cost scaled down like the last two). It develops new items alongside Silph Co. |
+
+| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
+|---|---|---|---|---|---|---|
+| Research Lab | First Prototype | Lab Notebook | Peer Review | Silph Scope | Card Key | Master Ball |
+
 ### Placeholders for the rest of Kanto
 
 Opening Cerulean costs ₽500,000, more than the old placeholders for later locations. So every unbuilt location and register upgrade was rescaled to a rough ×7–10 per stop, keeping costs rising and each upgrade at or above its location's open cost. Each location gets real numbers when it's built. Fuchsia's real ₽20B was above the old Saffron placeholder, so Saffron onward was rescaled ×10 again.
 
 | Location | Open cost | Needs |
 |---|---|---|
-| Saffron City | ₽150B | ₽600M/s |
 | Cinnabar Island | ₽1T | ₽4B/s |
 | Indigo Plateau | ₽7T | ₽30B/s |
 
@@ -275,13 +291,13 @@ Opening Cerulean costs ₽500,000, more than the old placeholders for later loca
 - **Financial producer:** something like Cookie Clicker's Bank: a bank, shares or a stock listing for the franchise. "Stock" already means stocking items, so a name like Shares, Investment Fund or PokéMart IPO avoids the clash. It should still be something you'd own many of. Where it sits on the ladder isn't decided.
 - **Click sound effects:** a short register sound on each click, with a mute toggle that's saved. Fast clicking needs the sound to overlap or throttle so it doesn't stutter.
 
-### What's in the code now (steps 1–4f)
+### What's in the code now (steps 1–4g)
 
-The register, ten producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Workshop, Berry Farm), opening Viridian, Pewter, Cerulean, Vermilion, Lavender, Celadon with its floors and Fuchsia, stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
+The register, eleven producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Workshop, Berry Farm, Research Lab), opening Viridian, Pewter, Cerulean, Vermilion, Lavender, Celadon with its floors, Fuchsia and Saffron, stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
-- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Fuchsia) and goes away once Fuchsia is open.
-- Achievements (72 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
+- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Saffron) and goes away once Saffron is open.
+- Achievements (78 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
 
   | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
   |---|---|---|---|---|---|---|
@@ -295,8 +311,9 @@ The register, ten producers (Helping Hand, Delivery Bike, Vending Machine, Emplo
   | Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Mass Production | Silph Co. Rival |
   | TM Workshop | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
   | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
+  | Research Lab | First Prototype | Lab Notebook | Peer Review | Silph Scope | Card Key | Master Ball |
 - Register upgrades: named again, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (Second Till in Pallet; Meowth Coin Counter and Machop Bagger in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
-- Only Pallet through Fuchsia can open (`PLAYABLE_LOCATIONS`). Item and location data for the rest (FRLG prices, stock, Celadon's floors) stay in the code for later steps.
+- Only Pallet through Saffron can open (`PLAYABLE_LOCATIONS`). Item and location data for the rest (FRLG prices, stock, Celadon's floors) stay in the code for later steps.
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.
 
 ## Core loop
@@ -466,9 +483,9 @@ One-time purchases.
   | Conveyor Belt | Celadon City | 400M | ×2 sale, +5% of income per click |
   | Department Store Counter | Celadon City | 600M | ×2 sale, +5% of income per click |
   | Chansey Cashier | Fuchsia City | 25B | ×2 sale, +5% of income per click |
-  | Silph Card Reader | Saffron City | 200B (placeholder) | ×2 sale, +5% of income per click |
-  | Alakazam Price Check | Saffron City | 300B (placeholder) | ×2 sale, +5% of income per click |
-  | Machamp Bagger | Saffron City | 450B (placeholder) | ×2 sale, +5% of income per click |
+  | Silph Card Reader | Saffron City | 200B | ×2 sale, +5% of income per click |
+  | Alakazam Price Check | Saffron City | 300B | ×2 sale, +5% of income per click |
+  | Machamp Bagger | Saffron City | 450B | ×2 sale, +5% of income per click |
   | Porygon Tablet | Cinnabar Island | 1.5T (placeholder) | ×2 sale, +5% of income per click |
   | Self Checkout | Indigo Plateau | 10T (placeholder) | ×2 sale, +5% of income per click |
 
