@@ -75,15 +75,15 @@ Opening a location unlocks its items to stock, may unlock the next producer, and
 
 - Each upgrade **doubles the sale a click makes** and adds **+5% of income per second to every click**. The doubling is what you feel early: with no income, three upgrades take a click from ₽1 to ₽8. (With only the income share, three upgrades moved a click from about ₽1 to ₽2, which felt like nothing.) The income share is what keeps later upgrades worth buying.
 - **Clicks are sales:** a click is worth the sale value × the franchise bonus × 2 per register upgrade, plus 1% of income per second from the queue, plus 5% per register upgrade. With all 17, the sale part is ×131,072 and the income part is 86% of income per second.
-- **Names come back,** following how a checkout modernizes (cash → electric → scanner → cards → tap → tablet → self checkout), with Pokémon at the counter where it fits.
+- **Numbered names for now:** Register Upgrade 1 through 17, in cost order. The checkout names (Second Till through Self Checkout, under Upgrades below) are ideas to come back to.
 - **Several on offer at once:** every upgrade from an open location that you don't own yet, cheapest first.
 
 | Upgrade | Location | Cost (placeholder) | Effect |
 |---|---|---|---|
-| Second Till | Pallet Town | ₽250 | ×2 sale, +5% of income per click |
-| Meowth Coin Counter | Viridian City | ₽1,000 | ×2 sale, +5% of income per click |
-| Machop Bagger | Viridian City | ₽3,000 | ×2 sale, +5% of income per click |
-| Electric Till … Self Checkout (14 more) | Pewter City → Indigo Plateau | set as each location is built | ×2 sale, +5% of income per click |
+| Register Upgrade 1 | Pallet Town | ₽250 | ×2 sale, +5% of income per click |
+| Register Upgrade 2 | Viridian City | ₽1,000 | ×2 sale, +5% of income per click |
+| Register Upgrade 3 | Viridian City | ₽3,000 | ×2 sale, +5% of income per click |
+| Register Upgrade 4 … 17 | Pewter City → Indigo Plateau | set as each location is built | ×2 sale, +5% of income per click |
 
 Costs aim for a payback of a few minutes for someone clicking about 3 times a second at the income they'd have when the location opens, and get tuned with the pacing sim.
 
@@ -154,7 +154,7 @@ Same pattern as Viridian: open the location, stock its items, buy its register u
 | Repel | ₽350 | +35% | ₽50,000 |
 | Escape Rope | ₽550 | +55% | ₽80,000 |
 
-**Register upgrades:** Electric Till (₽25,000) and Receipt Printer (₽40,000). A location's register upgrades never cost less than opening it, so they aren't free picks the moment it opens.
+**Register upgrades:** Register Upgrades 4 (₽25,000) and 5 (₽40,000). A location's register upgrades never cost less than opening it, so they aren't free picks the moment it opens.
 
 **Producer 5: Delivery Truck** (after the Employee). ₽130,000, 260 sales/s, Cookie Clicker's fifth-step shape. It hauls stock up the road to Pewter and Mt. Moon orders back.
 
@@ -171,7 +171,7 @@ Same pattern again. The sim (3 clicks a second) opens Cerulean at about 23 minut
 | Open cost | ₽500,000 |
 | Needs | ₽4,000/s of income |
 | New item | Super Potion (FRLG ₽700, +70%), ₽700,000 to stock |
-| Register upgrade | Barcode Scanner, ₽600,000 |
+| Register upgrade | Register Upgrade 6, ₽600,000 |
 | Producer 6 | Medicine Lab: ₽1,400,000, 1,400 sales/s, Cookie Clicker's sixth-step shape |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
@@ -187,7 +187,7 @@ Same pattern again. The sim (3 clicks a second) opens Vermilion at about 36 minu
 | Open cost | ₽15M |
 | Needs | ₽80,000/s of income |
 | New item | Ice Heal (FRLG ₽250, +25%), ₽5M to stock |
-| Register upgrade | Credit Card Machine, ₽15M |
+| Register upgrade | Register Upgrade 7, ₽15M |
 | Producer 7 | Trader: ₽20M, 7,800 sales/s, Cookie Clicker's seventh-step shape. A business partner, not staff, so the Employee stays the only person you hire. It's the last transport producer. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
@@ -203,7 +203,7 @@ Same pattern again. The sim (3 clicks a second) opens Lavender at about 50 minut
 | Open cost | ₽100M |
 | Needs | ₽400,000/s of income |
 | New items | Super Repel (FRLG ₽500, +50%), ₽50M to stock; Great Ball (FRLG ₽600, +60%), ₽70M to stock |
-| Register upgrades | Express Lane, ₽100M; Loyalty Stamps, ₽150M |
+| Register upgrades | Register Upgrades 8 (₽100M) and 9 (₽150M) |
 | Producer 8 | Factory: ₽330M, 44,000 sales/s, Cookie Clicker's eighth-step shape. It sits on Route 8 outside Lavender. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
@@ -218,7 +218,7 @@ Celadon is the flagship: the **Celadon City Department Store**, with floors you 
 |---|---|
 | Open cost | ₽300M |
 | Needs | ₽1.5M/s of income |
-| Register upgrades | Conveyor Belt, ₽400M; Department Store Counter, ₽600M |
+| Register upgrades | Register Upgrades 10 (₽400M) and 11 (₽600M) |
 | Producer 9 | TM Workshop: ₽1.5B, 200,000 sales/s. Cheaper than Cookie Clicker's ninth step (₽5.1B), so it isn't bought half an hour after Celadon opens. |
 
 **Floors.** Opening Celadon opens 2F. The rest are bought in order, each a small purchase with its own items to stock. Celadon's items to stock are grouped under floor headings, with the next floor as a dashed row at the bottom.
@@ -247,7 +247,7 @@ Back to the usual pattern after Celadon. The sim (3 clicks a second) opens Fuchs
 | Open cost | ₽20B |
 | Needs | ₽80M/s of income |
 | New items | Full Heal (FRLG ₽600, +60%), ₽3B; Max Repel (₽700, +70%), ₽4B; Ultra Ball (₽1,200, +120%), ₽8B. The normal bonus rate again, since there are only three. |
-| Register upgrade | Chansey Cashier, ₽25B |
+| Register upgrade | Register Upgrade 12, ₽25B |
 | Producer 10 | Berry Farm: ₽20B, 1.6M sales/s, Cookie Clicker's tenth-step sales (its ₽75B cost scaled down like the TM Workshop's). Gen 3 marts don't sell Berries, so it's a new product line grown in the fields outside the Safari Zone. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
@@ -263,7 +263,7 @@ Saffron is Silph Co.'s home. The sim (3 clicks a second) opens Saffron at about 
 | Open cost | ₽200B |
 | Needs | ₽600M/s of income |
 | New item | Hyper Potion (FRLG ₽1,200, +120%), ₽60B to stock |
-| Register upgrades | Silph Card Reader, ₽200B; Alakazam Price Check, ₽300B; Machamp Bagger, ₽450B |
+| Register upgrades | Register Upgrades 13 (₽200B), 14 (₽300B) and 15 (₽450B) |
 | Producer 11 | Research Lab: ₽150B, 10M sales/s, Cookie Clicker's eleventh-step sales (its ₽1T cost scaled down like the last two). It develops new items alongside Silph Co. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
@@ -312,7 +312,7 @@ The register, eleven producers (Helping Hand, Delivery Bike, Vending Machine, Em
   | TM Workshop | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
   | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
   | Research Lab | First Prototype | Lab Notebook | Peer Review | Silph Scope | Card Key | Master Ball |
-- Register upgrades: named again, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (Second Till in Pallet; Meowth Coin Counter and Machop Bagger in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
+- Register upgrades: numbered (Register Upgrade 1–17) for now, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (1 in Pallet; 2 and 3 in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
 - Only Pallet through Saffron can open (`PLAYABLE_LOCATIONS`). Item and location data for the rest (FRLG prices, stock, Celadon's floors) stay in the code for later steps.
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.
 
@@ -467,7 +467,7 @@ One-time purchases.
   | Indigo Plateau | Elite Four Sponsorship | +1% all sales per achievement tier, doubling the achievement bonus |
 
   Costs and exact values get tuned with the pacing sim when built.
-- **Register** (built) — at least one per location, each unlocking when its location's mart opens. They follow how a real checkout modernizes (cash → electric → scanner → cards → tap → tablet → self checkout), with Pokémon working the counter where it fits:
+- **Register** (built) — at least one per location, each unlocking when its location's mart opens. They follow how a real checkout modernizes (cash → electric → scanner → cards → tap → tablet → self checkout), with Pokémon working the counter where it fits. In the game they're numbered for now (Register Upgrade 1–17, in this order); these names are ideas for later:
 
   | Upgrade | Location | Cost | Effect |
   |---|---|---|---|

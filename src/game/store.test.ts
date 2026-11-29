@@ -236,10 +236,10 @@ describe('buyRegisterUpgrade', () => {
   it('buys an upgrade from an open location and raises the click value', () => {
     useGame.setState({ coins: 300, producers: { ...emptyProducers(), deliveryBike: 10 } })
 
-    useGame.getState().buyRegisterUpgrade('secondTill')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade1')
     const earned = useGame.getState().serveCustomer()
 
-    expect(useGame.getState()).toMatchObject({ registerUpgrades: ['secondTill'] })
+    expect(useGame.getState()).toMatchObject({ registerUpgrades: ['registerUpgrade1'] })
     expect(earned).toBeCloseTo(2 + 0.06 * 10)
     expect(useGame.getState().coins).toBeCloseTo(50 + earned)
   })
@@ -247,7 +247,7 @@ describe('buyRegisterUpgrade', () => {
   it('leaves income per second alone', () => {
     useGame.setState({
       producers: { ...emptyProducers(), deliveryBike: 10 },
-      registerUpgrades: ['secondTill'],
+      registerUpgrades: ['registerUpgrade1'],
     })
 
     useGame.getState().tick(1)
@@ -258,7 +258,7 @@ describe('buyRegisterUpgrade', () => {
   it('refuses an upgrade whose location is not open', () => {
     useGame.setState({ coins: 1e9 })
 
-    useGame.getState().buyRegisterUpgrade('machopBagger')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade3')
 
     expect(useGame.getState()).toMatchObject({ coins: 1e9, registerUpgrades: [] })
   })
@@ -266,23 +266,23 @@ describe('buyRegisterUpgrade', () => {
   it('sells upgrades from an open location in any order', () => {
     useGame.setState({ coins: 1e9, martsOwned: 2 })
 
-    useGame.getState().buyRegisterUpgrade('machopBagger')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade3')
 
-    expect(useGame.getState().registerUpgrades).toEqual(['machopBagger'])
+    expect(useGame.getState().registerUpgrades).toEqual(['registerUpgrade3'])
   })
 
   it('refuses buying the same upgrade twice', () => {
-    useGame.setState({ coins: 1e9, registerUpgrades: ['secondTill'] })
+    useGame.setState({ coins: 1e9, registerUpgrades: ['registerUpgrade1'] })
 
-    useGame.getState().buyRegisterUpgrade('secondTill')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade1')
 
-    expect(useGame.getState()).toMatchObject({ coins: 1e9, registerUpgrades: ['secondTill'] })
+    expect(useGame.getState()).toMatchObject({ coins: 1e9, registerUpgrades: ['registerUpgrade1'] })
   })
 
   it('refuses without enough coins', () => {
     useGame.setState({ coins: 249 })
 
-    useGame.getState().buyRegisterUpgrade('secondTill')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade1')
 
     expect(useGame.getState().registerUpgrades).toEqual([])
   })
@@ -300,7 +300,7 @@ describe('lifetime stats', () => {
     useGame.setState({ coins: 1e6 })
 
     useGame.getState().buyProducer('helpingHand', 10)
-    useGame.getState().buyRegisterUpgrade('secondTill')
+    useGame.getState().buyRegisterUpgrade('registerUpgrade1')
 
     const { stats, coins } = useGame.getState()
     expect(stats.totalSpent).toBeCloseTo(1e6 - coins)
