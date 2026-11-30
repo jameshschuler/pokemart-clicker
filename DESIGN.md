@@ -321,11 +321,11 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 
 ### What's in the code now (steps 1–4)
 
-The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Plant, Berry Farm, Regional Office, Research Lab, Stadium), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
+The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Plant, Berry Farm, Regional Office, Research Lab, Stadium), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, the League challenge, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
-- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open.
-- Achievements (90 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
+- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open. The League card takes its place.
+- Achievements (95 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, the five League wins, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
 
   | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
   |---|---|---|---|---|---|---|
@@ -546,11 +546,22 @@ Effects stack.
 
 Beating the region's **Pokémon League** unlocks **Expand to next region**: reset ₽, items, locations, staff, upgrades; keep **badges** (+10% earnings each, permanent). Each region's costs are ~1e3× the previous.
 
-**The League challenge.** Opening the last location (Indigo Plateau in Kanto) starts the League. It gives the region an ending and something to aim for once every location is open.
+**The League challenge (built for Kanto).** Opening the last location (Indigo Plateau in Kanto) starts the League. It gives the region an ending and something to aim for once every location is open.
 
 - Five battles in order: Lorelei, Bruno, Agatha, Lance, then the Champion. One at a time, and you can't skip ahead.
-- Each battle is a goal that gets harder each time, such as reaching an income target or paying a large sum of ₽. Which kind, and the numbers, come from the pacing sim.
-- Each win earns an achievement, and may give a small bonus until the next reset.
+- Each battle works like opening a location: it needs an income level, then costs ₽ to start. Both rise each time.
+- Each win earns a League achievement tier and +10% all sales, so +50% for the whole League, until the next reset.
+- A card under the route map, where the next-location card was, shows the next trainer, the requirements and a Challenge button, plus a row of five marks that turn green as you win. After the Champion it reads "Kanto Champion".
+
+  | Battle | Needs | Costs | League tier |
+  |---|---|---|---|
+  | Lorelei (Ice) | ₽100B/s | ₽20T | Ice Breaker |
+  | Bruno (Fighting) | ₽200B/s | ₽50T | Fighting Spirit |
+  | Agatha (Ghost) | ₽300B/s | ₽100T | Ghost Story |
+  | Lance (Dragon) | ₽400B/s | ₽200T | Dragon Tamer |
+  | Champion (your rival) | ₽500B/s | ₽400T | Kanto Champion |
+
+  The sim (3 clicks a second) opens Indigo Plateau at about 164 minutes and wins at about 170, 176, 183, 191 and 201. Kanto ends about 37 minutes after its last location opens.
 - Beating the Champion unlocks expanding to the next region. Later regions get their own League the same way.
 
 - **Johto** — trade routes between marts (Magnet Train links Goldenrod ↔ Saffron).
@@ -624,6 +635,6 @@ Each one is playable.
 5. **Flash sales** — spawning tag, four outcomes, buff bar.
 6. **Mart scene** — storefront per location, staff and customer Pokémon, shelves filling up. Next up, pulled ahead of 3's remaining work, 4 and 5, because the game feels lifeless without it.
 7. **Polish** — export/import, balance pass. (Offline earnings and stats pulled forward.)
-8. **Prestige** — the League challenge, Master Ball, badges, region select.
+8. **Prestige** — Master Ball, badges, region select. (The League challenge that unlocks it is built.)
 9. **Johto** — trade routes.
 10. **Hoenn** — weather.

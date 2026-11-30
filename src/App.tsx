@@ -3,6 +3,7 @@ import { AchievementToast } from '@/components/achievements/AchievementToast'
 import { WelcomeBackDialog } from '@/components/away/WelcomeBackDialog'
 import { DevTools } from '@/components/devtools/DevTools'
 import { RoamingEevee } from '@/components/eevee/RoamingEevee'
+import { LeagueChallenge } from '@/components/map/LeagueChallenge'
 import { OpenNextLocation } from '@/components/map/OpenNextLocation'
 import { RouteMap } from '@/components/map/RouteMap'
 import { Producers } from '@/components/producers/Producers'
@@ -38,6 +39,7 @@ export default function App() {
         <div className="flex flex-col gap-4">
           <RouteMap />
           <OpenNextLocation />
+          <LeagueChallenge />
         </div>
 
         <div className="grid content-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-8">

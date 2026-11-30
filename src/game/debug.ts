@@ -1,3 +1,4 @@
+import { LEAGUE, leagueStarted } from './league'
 import { CELADON_FLOORS, isLocationOpen, PLAYABLE_LOCATIONS } from './locations'
 import { useGame } from './store'
 
@@ -7,7 +8,10 @@ export const debugCommands = {
     useGame.setState((state) => ({ coins: state.coins + amount }))
   },
 
-  /** Opens marts in route order for free. Closing Celadon also closes its floors and loses Eevee. */
+  /**
+   * Opens marts in route order for free. Closing Celadon also closes its floors and loses Eevee;
+   * closing Indigo Plateau clears League wins.
+   */
   openMarts(count: number = PLAYABLE_LOCATIONS) {
     const martsOwned = Math.min(Math.max(count, 1), PLAYABLE_LOCATIONS)
     const celadonOpen = isLocationOpen('celadon', martsOwned)
@@ -16,6 +20,7 @@ export const debugCommands = {
       martsOwned,
       floorsOpen: celadonOpen ? state.floorsOpen : 1,
       eevee: celadonOpen ? state.eevee : null,
+      leagueWins: leagueStarted(martsOwned) ? state.leagueWins : 0,
     }))
   },
 
@@ -26,6 +31,15 @@ export const debugCommands = {
     }
 
     useGame.setState({ floorsOpen: Math.min(Math.max(count, 1), CELADON_FLOORS.length) })
+  },
+
+  /** Sets League wins without paying, once Indigo Plateau is open. */
+  winBattles(count: number) {
+    if (!leagueStarted(useGame.getState().martsOwned)) {
+      return
+    }
+
+    useGame.setState({ leagueWins: Math.min(Math.max(count, 0), LEAGUE.length) })
   },
 
   /** Pretends the game was closed for `seconds`. Under 15 minutes counts as play time, with no report. */
