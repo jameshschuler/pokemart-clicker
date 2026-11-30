@@ -31,7 +31,7 @@ Bought repeatedly, +15% cost each, counted across the whole franchise. **One at 
 
 **What makes a good producer.** Each one is something a growing store chain really owns many of, the way Cookie Clicker has many Farms and Factories. Employee is the only person you hire, like Cookie Clicker's Grandma (the Trader is a business partner). The transport ladder stops at the Trader. New producers are about the stores and the items: places that make what the marts sell.
 
-Ladder, cheap to expensive:
+Ladder, cheap to expensive. Each producer should read as bigger than the one before it, which is why the TM Workshop became the TM Plant and the League Shop became the Stadium. From the Employee on, cost ÷ sales per second rises with each step, except the Factory and TM Plant, which both sit at 7,500. Raising the TM Plant to ₽2B would fix that but slows the rest of Kanto by about 9 minutes.
 
 | # | Producer | How it adds sales |
 |---|---|---|
@@ -43,11 +43,11 @@ Ladder, cheap to expensive:
 | 6 | Medicine Lab | Makes Potions, Antidotes and every Heal for the marts (built, Cerulean) |
 | 7 | Trader | A trading partner who ships stock in and out through Vermilion Harbor (built, Vermilion) |
 | 8 | Factory | Makes the non-medicine goods: Poké Balls, Repels, Escape Ropes (built, Lavender) |
-| 9 | TM Workshop | Burns moves onto discs for the Department Store (built, Celadon) |
+| 9 | TM Plant | Burns moves onto discs for the Department Store (built, Celadon) |
 | 10 | Berry Farm | Grows Berries for the marts, a new product line (built, Fuchsia) |
 | 11 | Regional Office | Runs a district of marts, next door to Silph Co. (built, Saffron) |
 | 12 | Research Lab | Develops new items at the Pokémon Lab (built, Cinnabar) |
-| 13 | League Shop | Official Pokémon League stores at every Gym (built, Indigo Plateau) |
+| 13 | Stadium | Sells food, drinks and League gear to battle crowds (built, Indigo Plateau) |
 
 Later slots are decided when their location is built.
 
@@ -214,14 +214,14 @@ Same pattern again. The sim (3 clicks a second) opens Lavender at about 50 minut
 
 ### Step 4e: Celadon (built)
 
-Celadon is the flagship: the **Celadon City Department Store**, with floors you open one at a time. The sim (3 clicks a second) opens Celadon at about 68 minutes, buys the first TM Workshop at about 74 and opens the roof at about 94. That makes it the longest stop so far, on purpose.
+Celadon is the flagship: the **Celadon City Department Store**, with floors you open one at a time. The sim (3 clicks a second) opens Celadon at about 68 minutes, buys the first TM Plant at about 74 and opens the roof at about 94. That makes it the longest stop so far, on purpose.
 
 | | |
 |---|---|
 | Open cost | ₽300M |
 | Needs | ₽1.5M/s of income |
 | Register upgrades | Register Upgrades 10 (₽400M) and 11 (₽600M) |
-| Producer 9 | TM Workshop: ₽1.5B, 200,000 sales/s. Cheaper than Cookie Clicker's ninth step (₽5.1B), so it isn't bought half an hour after Celadon opens. |
+| Producer 9 | TM Plant: ₽1.5B, 200,000 sales/s. Cheaper than Cookie Clicker's ninth step (₽5.1B), so it isn't bought half an hour after Celadon opens. |
 
 **Floors.** Opening Celadon opens 2F. The rest are bought in order, each a small purchase with its own items to stock. Celadon's items to stock are grouped under floor headings, with the next floor as a dashed row at the bottom.
 
@@ -238,7 +238,7 @@ Celadon is the flagship: the **Celadon City Department Store**, with floors you 
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
 |---|---|---|---|---|---|---|
-| TM Workshop | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
+| TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
 
 ### Step 4f: Fuchsia (built)
 
@@ -250,7 +250,7 @@ Back to the usual pattern after Celadon. The sim (3 clicks a second) opens Fuchs
 | Needs | ₽80M/s of income |
 | New items | Full Heal (FRLG ₽600, +60%), ₽3B; Max Repel (₽700, +70%), ₽4B; Ultra Ball (₽1,200, +120%), ₽8B. The normal bonus rate again, since there are only three. |
 | Register upgrade | Register Upgrade 12, ₽25B |
-| Producer 10 | Berry Farm: ₽20B, 1.6M sales/s, Cookie Clicker's tenth-step sales (its ₽75B cost scaled down like the TM Workshop's). Gen 3 marts don't sell Berries, so it's a new product line grown in the fields outside the Safari Zone. |
+| Producer 10 | Berry Farm: ₽20B, 1.6M sales/s, Cookie Clicker's tenth-step sales (its ₽75B cost scaled down like the TM Plant's). Gen 3 marts don't sell Berries, so it's a new product line grown in the fields outside the Safari Zone. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
 |---|---|---|---|---|---|---|
@@ -290,7 +290,7 @@ Cinnabar is home to the Pokémon Lab. Its mart adds no new items, and its locati
 
 ### Step 4i: Indigo Plateau (built)
 
-The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) opens Indigo Plateau at about 164 minutes, 20 after Cinnabar. It stocks both items within a minute, buys the first League Shop about 2 minutes in and Register Upgrade 17 at about 174.
+The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) opens Indigo Plateau at about 164 minutes, 20 after Cinnabar. It stocks both items within a minute, buys the first Stadium about 2 minutes in and Register Upgrade 17 at about 174.
 
 | | |
 |---|---|
@@ -298,11 +298,11 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 | Needs | ₽30B/s of income |
 | New items | Max Potion (FRLG ₽2,500, +250%), ₽3T; Full Restore (₽3,000, +300%), ₽4T. Together they take a sale from about ₽18 to ₽23. |
 | Register upgrade | Register Upgrade 17, ₽10T |
-| Producer 13 | League Shop: ₽8T, 430M sales/s, Cookie Clicker's thirteenth-step sales (its ₽170T cost scaled down). Official League stores at every Gym. The name is a stand-in for now. |
+| Producer 13 | Stadium: ₽10T, 430M sales/s, Cookie Clicker's thirteenth-step sales (its ₽170T cost scaled down). Stadiums sell food, drinks and League gear to the crowds at the biggest battles. |
 
 | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
 |---|---|---|---|---|---|---|
-| League Shop | Gym Shop | Badge Case | Eight Badges | Victory Road | Elite Four | Hall of Fame |
+| Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Elite Four | Hall of Fame |
 
 ### Backlog
 
@@ -321,7 +321,7 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 
 ### What's in the code now (steps 1–4)
 
-The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Workshop, Berry Farm, Regional Office, Research Lab, League Shop), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
+The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Plant, Berry Farm, Regional Office, Research Lab, Stadium), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
 - The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open.
@@ -337,11 +337,11 @@ The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, 
   | Medicine Lab | First Batch | Lab Coats | Bubbling Beakers | Cerulean Formula | Full Restore | Kanto Pharmacy |
   | Trader | All Aboard | Full Manifest | Cargo Hold | Harbor Master | Seafoam Crossing | Kanto Fleet |
   | Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Mass Production | Silph Co. Rival |
-  | TM Workshop | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
+  | TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
   | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
   | Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Top Floor | Master Ball |
   | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Old Amber | Mansion Journals |
-  | League Shop | Gym Shop | Badge Case | Eight Badges | Victory Road | Elite Four | Hall of Fame |
+  | Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Elite Four | Hall of Fame |
 - Register upgrades: numbered (Register Upgrade 1–17) for now, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (1 in Pallet; 2 and 3 in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
 - Every Kanto location can open (`PLAYABLE_LOCATIONS`).
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.
