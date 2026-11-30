@@ -56,7 +56,7 @@ export const PRODUCER_ART: Record<ProducerId, ProducerArt> = {
     icon: FactoryIcon,
     tint: 'border-stone-400 bg-stone-100 text-stone-700 dark:border-stone-600 dark:bg-stone-800/60 dark:text-stone-300',
   },
-  tmWorkshop: {
+  tmPlant: {
     icon: DiscIcon,
     tint: 'border-emerald-300 bg-emerald-50 text-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400',
   },
@@ -72,7 +72,7 @@ export const PRODUCER_ART: Record<ProducerId, ProducerArt> = {
     icon: MicroscopeIcon,
     tint: 'border-lime-300 bg-lime-50 text-lime-700 dark:border-lime-800 dark:bg-lime-950/40 dark:text-lime-400',
   },
-  leagueShop: {
+  stadium: {
     icon: TrophyIcon,
     tint: 'border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-400',
   },

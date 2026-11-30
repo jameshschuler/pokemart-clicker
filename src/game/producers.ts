@@ -9,11 +9,11 @@ export type ProducerId =
   | 'medicineLab'
   | 'trader'
   | 'factory'
-  | 'tmWorkshop'
+  | 'tmPlant'
   | 'berryFarm'
   | 'regionalOffice'
   | 'researchLab'
-  | 'leagueShop'
+  | 'stadium'
 
 export interface Producer {
   id: ProducerId
@@ -103,9 +103,9 @@ export const PRODUCERS: Producer[] = [
     salesPerSecond: 44_000,
   },
   {
-    id: 'tmWorkshop',
-    name: 'TM Workshop',
-    plural: 'TM Workshops',
+    id: 'tmPlant',
+    name: 'TM Plant',
+    plural: 'TM Plants',
     description: 'Presses blank discs and burns moves onto them for the Department Store’s 2F.',
     location: 'celadon',
     baseCost: 1_500_000_000,
@@ -140,12 +140,12 @@ export const PRODUCERS: Producer[] = [
     salesPerSecond: 65_000_000,
   },
   {
-    id: 'leagueShop',
-    name: 'League Shop',
-    plural: 'League Shops',
-    description: 'Sells official Pokémon League gear at every Gym in Kanto.',
+    id: 'stadium',
+    name: 'Stadium',
+    plural: 'Stadiums',
+    description: 'Sells food, drinks and League gear to the crowds at every big battle.',
     location: 'indigoPlateau',
-    baseCost: 8_000_000_000_000,
+    baseCost: 10_000_000_000_000,
     salesPerSecond: 430_000_000,
   },
 ]

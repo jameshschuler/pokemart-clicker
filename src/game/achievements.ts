@@ -114,7 +114,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Mass Production',
     'Silph Co. Rival',
   ],
-  tmWorkshop: [
+  tmPlant: [
     'First Disc',
     'Move Tutor',
     'Hyper Beam Batch',
@@ -146,9 +146,9 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Old Amber',
     'Mansion Journals',
   ],
-  leagueShop: [
-    'Gym Shop',
-    'Badge Case',
+  stadium: [
+    'Opening Match',
+    'Packed Stands',
     'Eight Badges',
     'Victory Road',
     'Elite Four',
