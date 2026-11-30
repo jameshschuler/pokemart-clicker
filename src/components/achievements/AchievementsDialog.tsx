@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { ACHIEVEMENTS, TOTAL_ACHIEVEMENT_TIERS } from '@/game/achievements'
+import { completedLast, TOTAL_ACHIEVEMENT_TIERS } from '@/game/achievements'
 import { ACHIEVEMENT_BONUS, achievementTiers } from '@/game/economy'
 import { formatPercent } from '@/game/format'
 import { useGame } from '@/game/store'
@@ -15,6 +15,7 @@ import { AchievementCard } from './AchievementCard'
 
 export function AchievementsDialog() {
   const earned = useGame((state) => achievementTiers(state.achievements))
+  const achievements = completedLast(useGame((state) => state.achievements))
 
   return (
     <Dialog>
@@ -30,7 +31,7 @@ export function AchievementsDialog() {
           </DialogDescription>
         </DialogHeader>
         <ul className="-mx-1 grid min-h-0 gap-3 overflow-y-auto px-1 py-1 sm:grid-cols-2">
-          {ACHIEVEMENTS.map((achievement) => (
+          {achievements.map((achievement) => (
             <li key={achievement.id}>
               <AchievementCard achievement={achievement} />
             </li>
