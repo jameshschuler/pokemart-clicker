@@ -1,3 +1,4 @@
+import { CircleCheckIcon } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { CATEGORY_LABELS, type Achievement } from '@/game/achievements'
 import { formatMoney } from '@/game/format'
@@ -14,13 +15,18 @@ export function AchievementCard({ achievement }: AchievementCardProps) {
   const next = achievement.tiers[earned]
   const progress = useGame((state) => (next ? Math.min(achievement.progress(state), next.goal) : 0))
   const secret = achievement.category === 'hidden' && earned === 0
+  const complete = earned === achievement.tiers.length
   const shown = achievement.tiers[Math.max(earned - 1, 0)]
   const unit = achievement.category === 'earnings' ? '₽' : ''
 
   return (
     <Card
       size="sm"
-      className={cn('rounded-lg shadow-none', earned === 0 && 'bg-muted/30 ring-foreground/5')}
+      className={cn(
+        'rounded-lg shadow-none',
+        earned === 0 && 'bg-muted/30 ring-foreground/5',
+        complete && 'bg-emerald-50 ring-emerald-300 dark:bg-emerald-950/40 dark:ring-emerald-800',
+      )}
     >
       <CardContent className="flex h-full flex-col gap-3">
         <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
@@ -53,8 +59,13 @@ export function AchievementCard({ achievement }: AchievementCardProps) {
               {formatMoney(next.goal)}
             </span>
           </div>
+        ) : secret ? (
+          <span className="text-xs text-muted-foreground">Hidden</span>
         ) : (
-          <span className="text-xs font-medium text-primary">{secret ? 'Hidden' : 'Complete'}</span>
+          <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <CircleCheckIcon aria-hidden className="size-3.5" />
+            Complete
+          </span>
         )}
       </CardContent>
     </Card>
