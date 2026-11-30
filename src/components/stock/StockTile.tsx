@@ -42,7 +42,6 @@ export function StockTile({ offer }: StockTileProps) {
       <TooltipContent className="flex max-w-64 flex-col gap-0.5">
         <span className="font-medium">{item.name}</span>
         <span className="tabular-nums">+{formatPercent(stockBonus(item))} sale value</span>
-        <span className="text-background/70">{item.description}</span>
         <ReadyIn cost={cost} className="text-background/70" />
       </TooltipContent>
     </Tooltip>
