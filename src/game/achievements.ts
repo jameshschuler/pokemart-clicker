@@ -146,6 +146,14 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Old Amber',
     'Mansion Journals',
   ],
+  leagueShop: [
+    'Gym Shop',
+    'Badge Case',
+    'Eight Badges',
+    'Victory Road',
+    'Elite Four',
+    'Hall of Fame',
+  ],
 }
 
 function producerOwned(producer: Producer): Achievement {

@@ -205,8 +205,8 @@ export const LOCATIONS: MartLocation[] = [
   },
 ]
 
-/** Locations built on the franchise model so far; the rest open in later build steps. */
-export const PLAYABLE_LOCATIONS = 10
+/** Locations built on the franchise model so far; later regions add more. */
+export const PLAYABLE_LOCATIONS = 11
 
 const ROUTE_ORDER = new Map(LOCATIONS.map((location, index) => [location.id, index]))
 

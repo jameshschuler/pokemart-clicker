@@ -13,6 +13,7 @@ export type ProducerId =
   | 'berryFarm'
   | 'regionalOffice'
   | 'researchLab'
+  | 'leagueShop'
 
 export interface Producer {
   id: ProducerId
@@ -137,6 +138,15 @@ export const PRODUCERS: Producer[] = [
     location: 'cinnabar',
     baseCost: 1_300_000_000_000,
     salesPerSecond: 65_000_000,
+  },
+  {
+    id: 'leagueShop',
+    name: 'League Shop',
+    plural: 'League Shops',
+    description: 'Sells official Pokémon League gear at every Gym in Kanto.',
+    location: 'indigoPlateau',
+    baseCost: 8_000_000_000_000,
+    salesPerSecond: 430_000_000,
   },
 ]
 

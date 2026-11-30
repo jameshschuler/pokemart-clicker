@@ -10,6 +10,7 @@ import {
   type LucideIcon,
   MicroscopeIcon,
   ShipIcon,
+  TrophyIcon,
   TruckIcon,
   UserRoundIcon,
 } from 'lucide-react'
@@ -70,5 +71,9 @@ export const PRODUCER_ART: Record<ProducerId, ProducerArt> = {
   researchLab: {
     icon: MicroscopeIcon,
     tint: 'border-lime-300 bg-lime-50 text-lime-700 dark:border-lime-800 dark:bg-lime-950/40 dark:text-lime-400',
+  },
+  leagueShop: {
+    icon: TrophyIcon,
+    tint: 'border-indigo-300 bg-indigo-50 text-indigo-600 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-400',
   },
 }

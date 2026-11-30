@@ -136,6 +136,19 @@ describe('Saffron stock', () => {
   })
 })
 
+describe('Indigo Plateau stock', () => {
+  it.each([
+    ['maxPotion', 3e12],
+    ['fullRestore', 4e12],
+  ])('adds the %s for %d once Indigo Plateau opens', (itemId, cost) => {
+    const offerFor = (martsOwned: number) =>
+      stockOffers(martsOwned, 1).find((stockOffer) => stockOffer.item.id === itemId)
+
+    expect(offerFor(10)).toBeUndefined()
+    expect(offerFor(11)?.cost).toBe(cost)
+  })
+})
+
 describe('stockSections', () => {
   it('has only the franchise section before Celadon opens', () => {
     const sections = stockSections(stockOffers(6, 1), 1)
