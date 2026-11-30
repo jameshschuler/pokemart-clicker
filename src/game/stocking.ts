@@ -1,4 +1,4 @@
-import { type Item, type ItemId, ITEMS } from './items'
+import { type Item, ITEM_CATEGORIES, type ItemId, ITEMS } from './items'
 import { CELADON_FLOORS, LOCATIONS, type MartLocation, newStock, openStock } from './locations'
 
 /** Pallet's Potions: stocked from the start and worth the base ₽1 sale. */
@@ -69,10 +69,25 @@ export function stockSections(offers: StockOffer[], floorsOpen: number): StockSe
   )
 }
 
+export interface StockGroup {
+  label: string
+  offers: StockOffer[]
+}
+
+/** Offers grouped by item type, in `ITEM_CATEGORIES` order, skipping empty types. */
+export function groupByCategory(offers: StockOffer[]): StockGroup[] {
+  return ITEM_CATEGORIES.map((category) => ({
+    label: category.label,
+    offers: offers.filter((offer) => offer.item.category === category.id),
+  })).filter((group) => group.offers.length > 0)
+}
+
 export interface StockBoard {
   /** Items still to stock, in sections like `stockSections`. */
   toStock: StockSection[]
-  stocked: StockOffer[]
+  /** Stocked items grouped by type. */
+  stocked: StockGroup[]
+  stockedCount: number
 }
 
 export function stockBoard(
@@ -82,9 +97,11 @@ export function stockBoard(
 ): StockBoard {
   const stocked = new Set(stockedItems)
   const unstocked = offers.filter((offer) => !stocked.has(offer.item.id))
+  const stockedOffers = offers.filter((offer) => stocked.has(offer.item.id))
 
   return {
     toStock: stockSections(unstocked, floorsOpen),
-    stocked: offers.filter((offer) => stocked.has(offer.item.id)),
+    stocked: groupByCategory(stockedOffers),
+    stockedCount: stockedOffers.length,
   }
 }
