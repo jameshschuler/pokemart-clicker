@@ -3,6 +3,7 @@ import { isEeveeForm } from './eevee'
 import type { Producers } from './economy'
 import type { ItemId } from './items'
 import { CELADON_FLOORS, isLocationOpen, PLAYABLE_LOCATIONS } from './locations'
+import { cleanMartName } from './martName'
 import { PRODUCERS } from './producers'
 import { stockOffers } from './stocking'
 import { type GameState, initialState, useGame } from './store'
@@ -20,6 +21,7 @@ interface SaveFile {
 
 export function saveGame() {
   const {
+    martName,
     coins,
     producers,
     stockedItems,
@@ -35,6 +37,7 @@ export function saveGame() {
     version: SAVE_VERSION,
     savedAt: Date.now(),
     state: {
+      martName,
       coins,
       producers,
       stockedItems,
@@ -128,6 +131,7 @@ export function loadGame() {
     useGame.setState({
       ...base,
       ...file.state,
+      martName: cleanMartName(file.state.martName),
       coins: clamp(file.state.coins, 0, Infinity, 0),
       martsOwned,
       floorsOpen,

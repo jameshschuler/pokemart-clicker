@@ -13,12 +13,15 @@ import {
 import { type Eeveelution, type EeveeForm, evolutionFor } from './eevee'
 import type { ItemId } from './items'
 import { isLocationOpen, nextFloor } from './locations'
+import { cleanMartName, DEFAULT_MART_NAME } from './martName'
 import { type ProducerId, PRODUCERS } from './producers'
 import { emptyStats, type LifetimeStats } from './stats'
 import { stockOffers } from './stocking'
 import { availableRegisterUpgrades, type RegisterUpgradeId } from './upgrades'
 
 export interface GameState {
+  /** The franchise's name, shown above the balance. Kept when the save is reset. */
+  martName: string
   coins: number
   producers: Producers
   stockedItems: ItemId[]
@@ -43,6 +46,7 @@ interface GameActions {
   openNextFloor: () => void
   findEevee: () => void
   evolveEevee: (form: Eeveelution) => void
+  renameMart: (name: string) => void
   buyRegisterUpgrade: (upgradeId: RegisterUpgradeId) => void
   tick: (seconds: number) => void
   advanceTo: (now: number) => void
@@ -58,6 +62,7 @@ export function emptyProducers(): Producers {
 
 export function initialState(): GameState {
   return {
+    martName: DEFAULT_MART_NAME,
     coins: 0,
     producers: emptyProducers(),
     stockedItems: [],
@@ -168,6 +173,8 @@ export const useGame = create<GameState & GameActions>()((set, get) => ({
     set({ eevee: form, achievements: checkAchievements({ ...state, eevee: form }) })
   },
 
+  renameMart: (name) => set({ martName: cleanMartName(name) }),
+
   buyRegisterUpgrade: (upgradeId) => {
     const state = get()
     const { coins, registerUpgrades, martsOwned } = state
@@ -209,5 +216,5 @@ export const useGame = create<GameState & GameActions>()((set, get) => ({
 
   dismissAwayReport: () => set({ awayReport: undefined }),
 
-  reset: () => set(initialState()),
+  reset: () => set({ ...initialState(), martName: get().martName }),
 }))

@@ -65,6 +65,8 @@ describe('loadGame repairs bad values', () => {
     ['too few marts', { martsOwned: 0 }, { martsOwned: 1 }],
     ['too many marts', { martsOwned: 40 }, { martsOwned: PLAYABLE_LOCATIONS }],
     ['negative coins', { coins: -50 }, { coins: 0 }],
+    ['a blank mart name', { martName: '  ' }, { martName: 'Pallet PokéMart' }],
+    ['a mart name that is not text', { martName: 7 }, { martName: 'Pallet PokéMart' }],
     ['non-numeric coins', { coins: 'lots' }, { coins: 0 }],
     ['floors before Celadon opens', { martsOwned: 6, floorsOpen: 3 }, { floorsOpen: 1 }],
     ['too many floors', { martsOwned: 7, floorsOpen: 9 }, { floorsOpen: 4 }],
