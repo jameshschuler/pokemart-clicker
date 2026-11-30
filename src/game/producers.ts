@@ -11,6 +11,7 @@ export type ProducerId =
   | 'factory'
   | 'tmWorkshop'
   | 'berryFarm'
+  | 'regionalOffice'
   | 'researchLab'
 
 export interface Producer {
@@ -120,13 +121,22 @@ export const PRODUCERS: Producer[] = [
     salesPerSecond: 1_600_000,
   },
   {
-    id: 'researchLab',
-    name: 'Research Lab',
-    plural: 'Research Labs',
-    description: 'Develops new items alongside Silph Co.’s engineers.',
+    id: 'regionalOffice',
+    name: 'Regional Office',
+    plural: 'Regional Offices',
+    description: 'Runs a district of marts from an office in Saffron, next door to Silph Co.',
     location: 'saffron',
     baseCost: 150_000_000_000,
     salesPerSecond: 10_000_000,
+  },
+  {
+    id: 'researchLab',
+    name: 'Research Lab',
+    plural: 'Research Labs',
+    description: 'Develops new items at the Pokémon Lab on Cinnabar Island.',
+    location: 'cinnabar',
+    baseCost: 1_300_000_000_000,
+    salesPerSecond: 65_000_000,
   },
 ]
 
