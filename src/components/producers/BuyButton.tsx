@@ -36,12 +36,12 @@ export function BuyButton({ producer, owned, amount }: BuyButtonProps) {
         render={
           <Button
             size="sm"
-            variant="ghost"
+            variant="outline"
             disabled={!affordable}
             focusableWhenDisabled
             onClick={() => buyProducer(producer.id, amount)}
             aria-label={`Buy ${count} ${producer.name} for ${price}`}
-            className="h-auto w-16 flex-col gap-0 px-1 py-1 tabular-nums aria-disabled:active:translate-y-0 aria-disabled:opacity-40 aria-disabled:hover:bg-transparent dark:aria-disabled:hover:bg-transparent"
+            className="h-auto w-16 flex-col gap-0 px-1 py-1 tabular-nums aria-disabled:active:translate-y-0 aria-disabled:opacity-40 aria-disabled:hover:bg-background dark:aria-disabled:hover:bg-input/30"
           />
         }
       >
