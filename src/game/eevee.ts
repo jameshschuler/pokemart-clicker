@@ -1,4 +1,5 @@
 import type { ItemId } from './items'
+import { pokemonSpriteUrl } from './sprites'
 
 export type Eeveelution = 'flareon' | 'vaporeon' | 'jolteon'
 
@@ -23,9 +24,6 @@ export const EVOLUTIONS: Evolution[] = [
 
 const EVOLUTION_BY_FORM = new Map(EVOLUTIONS.map((evolution) => [evolution.form, evolution]))
 
-const POKEMON_SPRITE_BASE =
-  'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon'
-
 export function evolutionFor(form: Eeveelution): Evolution | undefined {
   return EVOLUTION_BY_FORM.get(form)
 }
@@ -33,7 +31,7 @@ export function evolutionFor(form: Eeveelution): Evolution | undefined {
 export function eeveeSpriteUrl(form: EeveeForm): string {
   const dexNumber = form === 'eevee' ? EEVEE_DEX_NUMBER : evolutionFor(form)?.dexNumber
 
-  return `${POKEMON_SPRITE_BASE}/${dexNumber}.png`
+  return pokemonSpriteUrl(dexNumber ?? EEVEE_DEX_NUMBER)
 }
 
 export function isEeveeForm(value: unknown): value is EeveeForm {

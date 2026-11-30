@@ -8,7 +8,7 @@ Cookie Clicker–style idle game: you own the PokéMart in Pallet Town and expan
 
 - **Small, playable iterations.** Build one iteration from DESIGN.md at a time, then stop so the user can playtest before starting the next. Don't bundle iterations.
 - After each iteration: run tests, build and lint, start the dev server, and list what to try and what feedback would be useful.
-- Real Pokémon region, location and item names are used. Item icons are PokeAPI sprites for now, hotlinked, with a disclaimer in the footer. This is fine only because the game is personal and never distributed. Other art is original inline SVG/CSS.
+- Real Pokémon region, location and item names are used. Item icons and Pokémon sprites (Eevee, the League trainers' signature Pokémon) are PokeAPI sprites for now, hotlinked, with a disclaimer in the footer. This is fine only because the game is personal and never distributed. Other art is original inline SVG/CSS.
 
 ## Status
 
