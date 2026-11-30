@@ -25,8 +25,10 @@ export function ProducerRow({ producer }: ProducerRowProps) {
   return (
     <div
       className={cn(
-        'relative flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-muted/30 px-4 py-3 transition-colors has-[[data-buy]:focus-visible]:ring-1 has-[[data-buy]:focus-visible]:ring-ring',
-        affordable && 'hover:bg-muted/60',
+        'relative flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border px-4 py-3 transition-colors has-[[data-buy]:focus-visible]:ring-1 has-[[data-buy]:focus-visible]:ring-ring',
+        affordable
+          ? 'border-border bg-background shadow-sm hover:border-foreground/20 hover:bg-muted/40'
+          : 'border-transparent bg-muted/30',
       )}
     >
       <Tooltip>
