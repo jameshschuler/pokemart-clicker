@@ -533,7 +533,14 @@ Effects stack.
 
 ## Regions (prestige)
 
-Opening the last location unlocks **Expand to next region**: reset ₽, items, locations, staff, upgrades; keep **badges** (+10% earnings each, permanent). Each region's costs are ~1e3× the previous.
+Beating the region's **Pokémon League** unlocks **Expand to next region**: reset ₽, items, locations, staff, upgrades; keep **badges** (+10% earnings each, permanent). Each region's costs are ~1e3× the previous.
+
+**The League challenge.** Opening the last location (Indigo Plateau in Kanto) starts the League. It gives the region an ending and something to aim for once every location is open.
+
+- Five battles in order: Lorelei, Bruno, Agatha, Lance, then the Champion. One at a time, and you can't skip ahead.
+- Each battle is a goal that gets harder each time, such as reaching an income target or paying a large sum of ₽. Which kind, and the numbers, come from the pacing sim.
+- Each win earns an achievement, and may give a small bonus until the next reset.
+- Beating the Champion unlocks expanding to the next region. Later regions get their own League the same way.
 
 - **Johto** — trade routes between marts (Magnet Train links Goldenrod ↔ Saffron).
 - **Hoenn** — weather demand shifts which items sell best.
@@ -606,6 +613,6 @@ Each one is playable.
 5. **Flash sales** — spawning tag, four outcomes, buff bar.
 6. **Mart scene** — storefront per location, staff and customer Pokémon, shelves filling up. Next up, pulled ahead of 3's remaining work, 4 and 5, because the game feels lifeless without it.
 7. **Polish** — export/import, balance pass. (Offline earnings and stats pulled forward.)
-8. **Prestige** — Master Ball, badges, region select.
+8. **Prestige** — the League challenge, Master Ball, badges, region select.
 9. **Johto** — trade routes.
 10. **Hoenn** — weather.
