@@ -11,6 +11,7 @@ describe('nextLockedProducer', () => {
     [7, 'berryFarm'],
     [8, 'regionalOffice'],
     [9, 'researchLab'],
+    [10, 'leagueShop'],
   ])('with %i locations open is %s', (martsOwned, expected) => {
     expect(nextLockedProducer(martsOwned)?.id).toBe(expected)
   })

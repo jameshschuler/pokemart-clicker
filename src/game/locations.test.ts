@@ -164,6 +164,7 @@ describe('nextLocation', () => {
     [7, 'fuchsia'],
     [8, 'saffron'],
     [9, 'cinnabar'],
+    [10, 'indigoPlateau'],
   ])('with %i locations open is %s', (martsOwned, expected) => {
     expect(nextLocation(martsOwned)?.id).toBe(expected)
   })
@@ -183,6 +184,7 @@ describe('newStock', () => {
     ['lavender', ['superRepel', 'greatBall']],
     ['fuchsia', ['fullHeal', 'maxRepel', 'ultraBall']],
     ['saffron', ['hyperPotion']],
+    ['indigoPlateau', ['maxPotion', 'fullRestore']],
     ['cinnabar', []],
   ] as const)('%s introduces %j', (locationId, expected) => {
     expect(newStock(locationById(locationId))).toEqual(expected)

@@ -12,7 +12,7 @@ Pokémon Dollars (₽). Start with ₽0.
 
 **Naming:** the game says **location**, not town, for each stop on the route. Indigo Plateau isn't a town, and later regions add more places that aren't. Real names keep their own words (Pallet Town, Lavender Town).
 
-**Status:** build steps 1–3 done, and step 4 is underway: Pewter, Cerulean, Vermilion, Lavender, Celadon, Fuchsia, Saffron and Cinnabar are built. See "What's in the code now" at the end of this section. Where later sections talk about buying items, daily orders or order milestones, that's the old model, kept for reference until each part is rebuilt.
+**Status:** build steps 1–4 done: every Kanto location is built. See "What's in the code now" at the end of this section. Where later sections talk about buying items, daily orders or order milestones, that's the old model, kept for reference until each part is rebuilt.
 
 **The idea.** You're building a **PokéMart franchise** across Kanto. You're the owner growing the brand, not the clerk behind one counter.
 
@@ -47,6 +47,7 @@ Ladder, cheap to expensive:
 | 10 | Berry Farm | Grows Berries for the marts, a new product line (built, Fuchsia) |
 | 11 | Regional Office | Runs a district of marts, next door to Silph Co. (built, Saffron) |
 | 12 | Research Lab | Develops new items at the Pokémon Lab (built, Cinnabar) |
+| 13 | League Shop | Official Pokémon League stores at every Gym (built, Indigo Plateau) |
 
 Later slots are decided when their location is built.
 
@@ -93,7 +94,7 @@ Costs aim for a payback of a few minutes for someone clicking about 3 times a se
 1. Swap the Clerk for the **Flyer**, make producers franchise-wide, hide the catalog. Saves reset. (Done.)
 2. Viridian: opening the next location plus item upgrades (stock items to raise the sale value); the route map and catalog return.
 3. Register upgrades on the new model: ×2 click sale and +5% of income per click each, names back, several on offer by location. (Done.)
-4. The remaining locations, their items and the next producers, one location at a time. Pewter, Cerulean, Vermilion, Lavender, Celadon, Fuchsia, Saffron and Cinnabar are built.
+4. The remaining locations, their items and the next producers, one location at a time. Pewter, Cerulean, Vermilion, Lavender, Celadon, Fuchsia, Saffron, Cinnabar and Indigo Plateau are built. (Done.)
 
 ### Step 2: Viridian (built)
 
@@ -287,13 +288,21 @@ Cinnabar is home to the Pokémon Lab. Its mart adds no new items, and its locati
 |---|---|---|---|---|---|---|
 | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Old Amber | Mansion Journals |
 
-### Placeholders for the rest of Kanto
+### Step 4i: Indigo Plateau (built)
 
-Opening Cerulean costs ₽500,000, more than the old placeholders for later locations. So every unbuilt location and register upgrade was rescaled to a rough ×7–10 per stop, keeping costs rising and each upgrade at or above its location's open cost. Each location gets real numbers when it's built. Fuchsia's real ₽20B was above the old Saffron placeholder, so Saffron onward was rescaled ×10 again.
+The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) opens Indigo Plateau at about 164 minutes, 20 after Cinnabar. It stocks both items within a minute, buys the first League Shop about 2 minutes in and Register Upgrade 17 at about 174.
 
-| Location | Open cost | Needs |
-|---|---|---|
-| Indigo Plateau | ₽7T | ₽30B/s |
+| | |
+|---|---|
+| Open cost | ₽7T |
+| Needs | ₽30B/s of income |
+| New items | Max Potion (FRLG ₽2,500, +250%), ₽3T; Full Restore (₽3,000, +300%), ₽4T. Together they take a sale from about ₽18 to ₽23. |
+| Register upgrade | Register Upgrade 17, ₽10T |
+| Producer 13 | League Shop: ₽8T, 430M sales/s, Cookie Clicker's thirteenth-step sales (its ₽170T cost scaled down). Official League stores at every Gym. The name is a stand-in for now. |
+
+| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
+|---|---|---|---|---|---|---|
+| League Shop | Gym Shop | Badge Case | Eight Badges | Victory Road | Elite Four | Hall of Fame |
 
 ### Backlog
 
@@ -307,15 +316,16 @@ Opening Cerulean costs ₽500,000, more than the old placeholders for later loca
 - **Financial producer:** something like Cookie Clicker's Bank: a bank, shares or a stock listing for the franchise. "Stock" already means stocking items, so a name like Shares, Investment Fund or PokéMart IPO avoids the clash. It should still be something you'd own many of. Where it sits on the ladder isn't decided.
 - **Producer upgrades:** one-time purchases that make a single producer better, like Cookie Clicker's upgrades that double grandmas or farms. Each producer would get a few, unlocked by how many you own (for example at 1, 5, 25 and 50). Names, costs and how they're shown aren't decided.
 - **General upgrades:** one-time boosts to all income, like Cookie Clicker's cookie upgrades. Poké Ball kinds could be the theme (Net Ball, Dive Ball, Luxury Ball and so on), each one a small +% to everything. Items already raise the sale value, so these need to feel different, for example by unlocking on lifetime earnings instead of locations.
+- **Rare Candies:** a slow, rare resource, like Cookie Clicker's sugar lumps. One could grow every day of real time, or drop rarely from sales. Spending one levels up a producer, the way a Rare Candy levels up a Pokémon, for a lasting boost. How they're earned, what a level gives and whether they survive prestige aren't decided.
 - **Click sound effects:** a short register sound on each click, with a mute toggle that's saved. Fast clicking needs the sound to overlap or throttle so it doesn't stutter.
 
-### What's in the code now (steps 1–4h)
+### What's in the code now (steps 1–4)
 
-The register, twelve producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Workshop, Berry Farm, Regional Office, Research Lab), opening Viridian, Pewter, Cerulean, Vermilion, Lavender, Celadon with its floors, Fuchsia, Saffron and Cinnabar, stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
+The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Workshop, Berry Farm, Regional Office, Research Lab, League Shop), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
-- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Cinnabar) and goes away once Cinnabar is open.
-- Achievements (84 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
+- The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open.
+- Achievements (90 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
 
   | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
   |---|---|---|---|---|---|---|
@@ -331,8 +341,9 @@ The register, twelve producers (Helping Hand, Delivery Bike, Vending Machine, Em
   | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
   | Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Top Floor | Master Ball |
   | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Old Amber | Mansion Journals |
+  | League Shop | Gym Shop | Badge Case | Eight Badges | Victory Road | Elite Four | Hall of Fame |
 - Register upgrades: numbered (Register Upgrade 1–17) for now, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (1 in Pallet; 2 and 3 in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
-- Only Pallet through Cinnabar can open (`PLAYABLE_LOCATIONS`). Item and location data for the rest (FRLG prices, stock, Celadon's floors) stay in the code for later steps.
+- Every Kanto location can open (`PLAYABLE_LOCATIONS`).
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.
 
 ## Core loop
@@ -506,7 +517,7 @@ One-time purchases.
   | Alakazam Price Check | Saffron City | 300B | ×2 sale, +5% of income per click |
   | Machamp Bagger | Saffron City | 450B | ×2 sale, +5% of income per click |
   | Porygon Tablet | Cinnabar Island | 1.5T | ×2 sale, +5% of income per click |
-  | Self Checkout | Indigo Plateau | 10T (placeholder) | ×2 sale, +5% of income per click |
+  | Self Checkout | Indigo Plateau | 10T | ×2 sale, +5% of income per click |
 
   (Old model, before step 3:) Click value = ₽1 × 2^(doublings) + (sales share × chain ₽/s): up to ₽16 base and 13% of chain ₽/s per click. At 3 clicks/s with every upgrade, clicking adds about 39% on top of order income. The pacing sim finishes Kanto in ~108m with them vs ~118m without.
 

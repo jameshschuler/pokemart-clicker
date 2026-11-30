@@ -412,6 +412,7 @@ export const ITEMS: Item[] = [
     name: 'Max Potion',
     description: 'Fully restores HP. The Elite Four does not go easy.',
     price: 2_500,
+    stockCost: 3_000_000_000_000,
     sprite: 'max-potion',
   },
   {
@@ -419,6 +420,7 @@ export const ITEMS: Item[] = [
     name: 'Full Restore',
     description: 'HP and status in one bottle. The last stop before the Champion.',
     price: 3_000,
+    stockCost: 4_000_000_000_000,
     sprite: 'full-restore',
   },
 ]

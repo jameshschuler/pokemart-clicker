@@ -138,6 +138,28 @@ describe('availableRegisterUpgrades', () => {
       10,
       ['registerUpgrade16'],
     ],
+    [
+      [
+        'registerUpgrade1',
+        'registerUpgrade2',
+        'registerUpgrade3',
+        'registerUpgrade4',
+        'registerUpgrade5',
+        'registerUpgrade6',
+        'registerUpgrade7',
+        'registerUpgrade8',
+        'registerUpgrade9',
+        'registerUpgrade10',
+        'registerUpgrade11',
+        'registerUpgrade12',
+        'registerUpgrade13',
+        'registerUpgrade14',
+        'registerUpgrade15',
+        'registerUpgrade16',
+      ],
+      11,
+      ['registerUpgrade17'],
+    ],
   ] as const)('with %j owned and %i locations offers %j', (owned, martsOwned, expected) => {
     expect(ids([...owned], martsOwned)).toEqual(expected)
   })
