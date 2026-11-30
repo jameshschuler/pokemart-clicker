@@ -2,9 +2,9 @@ import { useShallow } from 'zustand/react/shallow'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { LOCATION_BONUS, openRequirements } from '@/game/economy'
-import { formatMoney, formatPercent, formatRate } from '@/game/format'
+import { formatPercent } from '@/game/format'
 import { useGame } from '@/game/store'
-import { RequirementLine } from './RequirementLine'
+import { Requirements } from './Requirements'
 
 export function OpenNextLocation() {
   const { location, hasCoins, hasIncome, ready } = useGame(
@@ -36,19 +36,14 @@ export function OpenNextLocation() {
         </div>
 
         <div className="flex items-end justify-between gap-3 sm:contents">
-          <div className="flex shrink-0 flex-col gap-1 text-xs tabular-nums">
-            <p id="open-requirements" className="font-medium text-muted-foreground">
-              Requirements
-            </p>
-            <ul aria-labelledby="open-requirements" className="flex flex-col gap-1">
-              <RequirementLine met={hasIncome}>
-                Income ₽{formatRate(location.requiredIncome)}/s
-              </RequirementLine>
-              <RequirementLine met={hasCoins}>
-                ₽{formatMoney(location.openCost)} to open
-              </RequirementLine>
-            </ul>
-          </div>
+          <Requirements
+            id="open-requirements"
+            requiredIncome={location.requiredIncome}
+            hasIncome={hasIncome}
+            cost={location.openCost}
+            hasCoins={hasCoins}
+            action="open"
+          />
           <Button size="sm" disabled={!ready} onClick={openNextLocation} className="shrink-0">
             Open location<span className="sr-only">: {location.name}</span>
           </Button>

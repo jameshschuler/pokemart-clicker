@@ -8,6 +8,7 @@ export type AchievementId =
   | 'customersServed'
   | 'totalEarned'
   | 'allRegisterUpgrades'
+  | 'league'
   | `${ProducerId}Owned`
   | 'idleHands'
   | 'eevee'
@@ -15,13 +16,15 @@ export type AchievementId =
   | 'vaporeon'
   | 'jolteon'
 
-export type AchievementCategory = 'register' | 'earnings' | 'upgrades' | 'producers' | 'hidden'
+export type AchievementCategory =
+  'register' | 'earnings' | 'upgrades' | 'producers' | 'league' | 'hidden'
 
 export const CATEGORY_LABELS: Record<AchievementCategory, string> = {
   register: 'Register',
   earnings: 'Earnings',
   upgrades: 'Upgrades',
   producers: 'Producers',
+  league: 'League',
   hidden: 'Hidden',
 }
 
@@ -237,6 +240,18 @@ export const ACHIEVEMENTS: Achievement[] = [
     progress: (state) => state.registerUpgrades.length,
   },
   ...PRODUCERS.map(producerOwned),
+  {
+    id: 'league',
+    category: 'league',
+    tiers: [
+      { goal: 1, name: 'Ice Breaker', description: 'Beat Lorelei of the Elite Four.' },
+      { goal: 2, name: 'Fighting Spirit', description: 'Beat Bruno of the Elite Four.' },
+      { goal: 3, name: 'Ghost Story', description: 'Beat Agatha of the Elite Four.' },
+      { goal: 4, name: 'Dragon Tamer', description: 'Beat Lance of the Elite Four.' },
+      { goal: 5, name: 'Kanto Champion', description: 'Beat your rival, the Champion.' },
+    ],
+    progress: (state) => state.leagueWins,
+  },
   {
     id: 'idleHands',
     category: 'hidden',

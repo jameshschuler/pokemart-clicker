@@ -1,5 +1,6 @@
 import { type EarnedAchievements, emptyAchievements } from './achievements'
 import { isEeveeForm } from './eevee'
+import { LEAGUE, leagueStarted } from './league'
 import type { Producers } from './economy'
 import type { ItemId } from './items'
 import { CELADON_FLOORS, isLocationOpen, PLAYABLE_LOCATIONS } from './locations'
@@ -26,6 +27,7 @@ export function saveGame() {
     martsOwned,
     floorsOpen,
     eevee,
+    leagueWins,
     registerUpgrades,
     stats,
     achievements,
@@ -41,6 +43,7 @@ export function saveGame() {
       martsOwned,
       floorsOpen,
       eevee,
+      leagueWins,
       registerUpgrades,
       stats,
       achievements,
@@ -122,6 +125,7 @@ export function loadGame() {
     const celadonOpen = isLocationOpen('celadon', martsOwned)
     const maxFloors = celadonOpen ? CELADON_FLOORS.length : 1
     const floorsOpen = Math.floor(clamp(file.state.floorsOpen, 1, maxFloors, 1))
+    const maxWins = leagueStarted(martsOwned) ? LEAGUE.length : 0
     const now = Date.now()
     const savedAt = clamp(file.savedAt, 0, now, now)
 
@@ -132,6 +136,7 @@ export function loadGame() {
       martsOwned,
       floorsOpen,
       eevee: celadonOpen && isEeveeForm(file.state.eevee) ? file.state.eevee : null,
+      leagueWins: Math.floor(clamp(file.state.leagueWins, 0, maxWins, 0)),
       producers: mergeProducers(file.state.producers),
       stockedItems: mergeStockedItems(file.state.stockedItems, martsOwned, floorsOpen),
       registerUpgrades: mergeRegisterUpgrades(file.state.registerUpgrades, martsOwned),

@@ -8,7 +8,7 @@ Cookie Clicker–style idle game: you own the PokéMart in Pallet Town and expan
 
 - **Small, playable iterations.** Build one iteration from DESIGN.md at a time, then stop so the user can playtest before starting the next. Don't bundle iterations.
 - After each iteration: run tests, build and lint, start the dev server, and list what to try and what feedback would be useful.
-- Real Pokémon region, location and item names are used. Item icons are PokeAPI sprites for now, hotlinked, with a disclaimer in the footer. This is fine only because the game is personal and never distributed. Other art is original inline SVG/CSS.
+- Real Pokémon region, location and item names are used. Item icons and Pokémon sprites (Eevee, the League trainers' signature Pokémon) are PokeAPI sprites for now, hotlinked, with a disclaimer in the footer. This is fine only because the game is personal and never distributed. Other art is original inline SVG/CSS.
 
 ## Status
 
@@ -16,6 +16,7 @@ Cookie Clicker–style idle game: you own the PokéMart in Pallet Town and expan
 - [x] Iteration 2 — locations: full Kanto item ladder gated by locations, route map, open next location
 - [ ] Iteration 3 — upgrades: register upgrades, lifetime stats and base achievements done; location perks, item doublings, tier synergies to go
 - [x] Franchise rework (see "Rework: the PokéMart franchise" in DESIGN.md): producers, item upgrades, register upgrades and every Kanto location through Indigo Plateau
+- [x] League challenge — Elite Four and Champion after Indigo Plateau, +10% all sales per win
 - [ ] Iteration 6 — mart scene, pulled forward
 - [ ] 4 staff · 5 flash sales · 7 polish · 8 prestige · 9 Johto · 10 Hoenn
 
@@ -28,7 +29,7 @@ TODO later: cache chain sales and the chain multiplier until marts, marts owned 
 - `npm run dev` — Vite dev server
 - `npm test` — Vitest (economy math)
 - `npm run build` — typecheck + build
-- Dev tools: the wrench button in the bottom-right corner (dev builds only) adds ₽, opens locations and floors, and skips time. Commands live in `src/game/debug.ts`.
+- Dev tools: the wrench button in the bottom-right corner (dev builds only) adds ₽, opens locations and floors, sets League wins, and skips time. Commands live in `src/game/debug.ts`.
 - `npm run lint` — oxlint (the two `only-export-components` warnings in `components/ui/` are expected)
 - `npm run format` / `npm run format:check` — Prettier (single quotes, no semicolons, 100 columns; skips `components/ui/` and Markdown)
 - `npm run typecheck` — `tsc -b`
