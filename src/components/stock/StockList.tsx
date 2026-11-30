@@ -3,7 +3,7 @@ import { formatRate } from '@/game/format'
 import { saleValue, stockBoard, stockOffers } from '@/game/stocking'
 import { useGame } from '@/game/store'
 import { NextFloorRow } from './NextFloorRow'
-import { StockedItem } from './StockedItem'
+import { StockedGroups } from './StockedGroups'
 import { StockTile } from './StockTile'
 
 export function StockList() {
@@ -14,7 +14,7 @@ export function StockList() {
       stockedItems: state.stockedItems,
     })),
   )
-  const { toStock, stocked } = stockBoard(
+  const { toStock, stocked, stockedCount } = stockBoard(
     stockOffers(martsOwned, floorsOpen),
     floorsOpen,
     stockedItems,
@@ -44,20 +44,7 @@ export function StockList() {
         </div>
       ))}
 
-      {stocked.length > 0 && (
-        <div className="flex flex-col gap-1.5">
-          <h3 className="px-2 text-xs font-medium text-muted-foreground">
-            Stocked · {stocked.length}
-          </h3>
-          <ul className="flex flex-wrap gap-1 px-1">
-            {stocked.map((offer) => (
-              <li key={offer.item.id}>
-                <StockedItem item={offer.item} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {stockedCount > 0 && <StockedGroups groups={stocked} count={stockedCount} />}
 
       <NextFloorRow />
     </section>

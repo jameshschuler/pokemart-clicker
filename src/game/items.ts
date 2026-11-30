@@ -45,10 +45,34 @@ export type ItemId =
   | 'maxPotion'
   | 'fullRestore'
 
+export type ItemCategory =
+  | 'pokeBalls'
+  | 'potions'
+  | 'statusHeals'
+  | 'fieldItems'
+  | 'battleItems'
+  | 'vitamins'
+  | 'drinks'
+  | 'evolutionStones'
+  | 'tms'
+
+/** Item types in display order. */
+export const ITEM_CATEGORIES: { id: ItemCategory; label: string }[] = [
+  { id: 'pokeBalls', label: 'Poké Balls' },
+  { id: 'potions', label: 'Potions' },
+  { id: 'statusHeals', label: 'Status heals' },
+  { id: 'fieldItems', label: 'Repels and ropes' },
+  { id: 'battleItems', label: 'Battle items' },
+  { id: 'vitamins', label: 'Vitamins' },
+  { id: 'drinks', label: 'Drinks' },
+  { id: 'evolutionStones', label: 'Evolution stones' },
+  { id: 'tms', label: 'TMs' },
+]
+
 export interface Item {
   id: ItemId
   name: string
-  description: string
+  category: ItemCategory
   /** FireRed/LeafGreen shop price. */
   price: number
   /** One-time cost to stock it franchise-wide. Set as each location is built on the franchise model. */
@@ -67,14 +91,14 @@ export const ITEMS: Item[] = [
   {
     id: 'potion',
     name: 'Potion',
-    description: 'Restores 20 HP. Every trainer leaving Pallet needs a few.',
+    category: 'potions',
     price: 300,
     sprite: 'potion',
   },
   {
     id: 'antidote',
     name: 'Antidote',
-    description: 'Cures poison. Viridian Forest is crawling with Weedle.',
+    category: 'statusHeals',
     price: 100,
     stockCost: 1_500,
     sprite: 'antidote',
@@ -82,7 +106,7 @@ export const ITEMS: Item[] = [
   {
     id: 'pokeBall',
     name: 'Poké Ball',
-    description: 'The classic. Rookies buy them by the dozen.',
+    category: 'pokeBalls',
     price: 200,
     stockCost: 3_000,
     sprite: 'poke-ball',
@@ -90,7 +114,7 @@ export const ITEMS: Item[] = [
   {
     id: 'paralyzeHeal',
     name: 'Paralyze Heal',
-    description: 'Cures paralysis. Pikachu fans buy these in bulk.',
+    category: 'statusHeals',
     price: 200,
     stockCost: 4_500,
     sprite: 'paralyze-heal',
@@ -98,7 +122,7 @@ export const ITEMS: Item[] = [
   {
     id: 'awakening',
     name: 'Awakening',
-    description: 'Wakes a sleeping Pokémon. Jigglypuff is a menace.',
+    category: 'statusHeals',
     price: 250,
     stockCost: 20_000,
     sprite: 'awakening',
@@ -106,7 +130,7 @@ export const ITEMS: Item[] = [
   {
     id: 'burnHeal',
     name: 'Burn Heal',
-    description: 'Cures a burn. Popular with anyone training near Charmander.',
+    category: 'statusHeals',
     price: 250,
     stockCost: 30_000,
     sprite: 'burn-heal',
@@ -114,7 +138,7 @@ export const ITEMS: Item[] = [
   {
     id: 'repel',
     name: 'Repel',
-    description: 'Keeps the Zubat away in Mt. Moon. Mostly.',
+    category: 'fieldItems',
     price: 350,
     stockCost: 50_000,
     sprite: 'repel',
@@ -122,7 +146,7 @@ export const ITEMS: Item[] = [
   {
     id: 'escapeRope',
     name: 'Escape Rope',
-    description: 'For anyone lost in a cave. Which is everyone.',
+    category: 'fieldItems',
     price: 550,
     stockCost: 80_000,
     sprite: 'escape-rope',
@@ -130,7 +154,7 @@ export const ITEMS: Item[] = [
   {
     id: 'superPotion',
     name: 'Super Potion',
-    description: 'Restores 50 HP. Gym challengers stock up before Misty.',
+    category: 'potions',
     price: 700,
     stockCost: 700_000,
     sprite: 'super-potion',
@@ -138,7 +162,7 @@ export const ITEMS: Item[] = [
   {
     id: 'iceHeal',
     name: 'Ice Heal',
-    description: 'Thaws a frozen Pokémon. Seafoam Islands regulars keep a few.',
+    category: 'statusHeals',
     price: 250,
     stockCost: 5_000_000,
     sprite: 'ice-heal',
@@ -146,7 +170,7 @@ export const ITEMS: Item[] = [
   {
     id: 'freshWater',
     name: 'Fresh Water',
-    description: 'Restores 50 HP. The rooftop vending machine sells out on hot days.',
+    category: 'drinks',
     price: 200,
     stockCost: 20_000_000,
     sprite: 'fresh-water',
@@ -154,7 +178,7 @@ export const ITEMS: Item[] = [
   {
     id: 'sodaPop',
     name: 'Soda Pop',
-    description: 'Restores 60 HP. Fizzy, and the machine sometimes drops a second can.',
+    category: 'drinks',
     price: 300,
     stockCost: 30_000_000,
     sprite: 'soda-pop',
@@ -162,7 +186,7 @@ export const ITEMS: Item[] = [
   {
     id: 'lemonade',
     name: 'Lemonade',
-    description: 'Restores 80 HP. The priciest drink on the roof, and the one to trade a guard.',
+    category: 'drinks',
     price: 350,
     stockCost: 35_000_000,
     sprite: 'lemonade',
@@ -170,7 +194,7 @@ export const ITEMS: Item[] = [
   {
     id: 'xSpeed',
     name: 'X Speed',
-    description: 'Raises Speed for one battle. Outrun anything for a few turns.',
+    category: 'battleItems',
     price: 350,
     stockCost: 35_000_000,
     sprite: 'x-speed',
@@ -178,7 +202,7 @@ export const ITEMS: Item[] = [
   {
     id: 'xSpecial',
     name: 'X Special',
-    description: 'Raises Special for one battle. Psychic types love it.',
+    category: 'battleItems',
     price: 350,
     stockCost: 35_000_000,
     sprite: 'x-sp-atk',
@@ -186,7 +210,7 @@ export const ITEMS: Item[] = [
   {
     id: 'superRepel',
     name: 'Super Repel',
-    description: 'Lasts longer. Rock Tunnel is dark and very long.',
+    category: 'fieldItems',
     price: 500,
     stockCost: 50_000_000,
     sprite: 'super-repel',
@@ -194,7 +218,7 @@ export const ITEMS: Item[] = [
   {
     id: 'xAttack',
     name: 'X Attack',
-    description: 'Raises Attack for one battle. Trainers buy them by the handful before a Gym.',
+    category: 'battleItems',
     price: 500,
     stockCost: 50_000_000,
     sprite: 'x-attack',
@@ -202,7 +226,7 @@ export const ITEMS: Item[] = [
   {
     id: 'xDefend',
     name: 'X Defend',
-    description: 'Raises Defense for one battle. Popular before Brock and his Onix.',
+    category: 'battleItems',
     price: 550,
     stockCost: 55_000_000,
     sprite: 'x-defense',
@@ -210,7 +234,7 @@ export const ITEMS: Item[] = [
   {
     id: 'direHit',
     name: 'Dire Hit',
-    description: 'Raises the critical-hit ratio for one battle.',
+    category: 'battleItems',
     price: 650,
     stockCost: 65_000_000,
     sprite: 'dire-hit',
@@ -218,7 +242,7 @@ export const ITEMS: Item[] = [
   {
     id: 'greatBall',
     name: 'Great Ball',
-    description: 'Better catch rate. Worth it once the wild Pokémon get tougher.',
+    category: 'pokeBalls',
     price: 600,
     stockCost: 70_000_000,
     sprite: 'great-ball',
@@ -226,7 +250,7 @@ export const ITEMS: Item[] = [
   {
     id: 'guardSpec',
     name: 'Guard Spec.',
-    description: 'Stops stat drops for five turns. Mist in a bottle.',
+    category: 'battleItems',
     price: 700,
     stockCost: 70_000_000,
     sprite: 'guard-spec',
@@ -234,7 +258,7 @@ export const ITEMS: Item[] = [
   {
     id: 'xAccuracy',
     name: 'X Accuracy',
-    description: 'Raises accuracy for one battle. Pair it with a one-hit move and pray.',
+    category: 'battleItems',
     price: 950,
     stockCost: 95_000_000,
     sprite: 'x-accuracy',
@@ -242,7 +266,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmRoar',
     name: 'TM05 Roar',
-    description: 'Scares off wild Pokémon. Cheapest TM on the counter.',
+    category: 'tms',
     price: 1_000,
     stockCost: 100_000_000,
     sprite: 'tm-normal',
@@ -250,7 +274,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmDig',
     name: 'TM28 Dig',
-    description: 'Burrow underground, then strike. Also gets you out of caves.',
+    category: 'tms',
     price: 2_000,
     stockCost: 200_000_000,
     sprite: 'tm-ground',
@@ -258,7 +282,7 @@ export const ITEMS: Item[] = [
   {
     id: 'fireStone',
     name: 'Fire Stone',
-    description: 'Evolves Vulpix, Growlithe and Eevee. Warm to the touch.',
+    category: 'evolutionStones',
     price: 2_100,
     stockCost: 210_000_000,
     sprite: 'fire-stone',
@@ -266,7 +290,7 @@ export const ITEMS: Item[] = [
   {
     id: 'thunderStone',
     name: 'Thunder Stone',
-    description: 'Evolves Pikachu and Eevee. Crackles on the shelf.',
+    category: 'evolutionStones',
     price: 2_100,
     stockCost: 210_000_000,
     sprite: 'thunder-stone',
@@ -274,7 +298,7 @@ export const ITEMS: Item[] = [
   {
     id: 'waterStone',
     name: 'Water Stone',
-    description: 'Evolves Shellder, Staryu, Poliwhirl and Eevee.',
+    category: 'evolutionStones',
     price: 2_100,
     stockCost: 210_000_000,
     sprite: 'water-stone',
@@ -282,7 +306,7 @@ export const ITEMS: Item[] = [
   {
     id: 'leafStone',
     name: 'Leaf Stone',
-    description: 'Evolves Gloom, Weepinbell and Exeggcute.',
+    category: 'evolutionStones',
     price: 2_100,
     stockCost: 210_000_000,
     sprite: 'leaf-stone',
@@ -290,7 +314,7 @@ export const ITEMS: Item[] = [
   {
     id: 'revive',
     name: 'Revive',
-    description: 'Brings a fainted Pokémon back. Always the first thing to sell out.',
+    category: 'potions',
     price: 1_500,
     stockCost: 150_000_000,
     sprite: 'revive',
@@ -298,7 +322,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmBrickBreak',
     name: 'TM31 Brick Break',
-    description: 'Smashes through Reflect and Light Screen.',
+    category: 'tms',
     price: 3_000,
     stockCost: 300_000_000,
     sprite: 'tm-fighting',
@@ -306,7 +330,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmSecretPower',
     name: 'TM43 Secret Power',
-    description: 'Its side effect changes with where you battle.',
+    category: 'tms',
     price: 3_000,
     stockCost: 300_000_000,
     sprite: 'tm-normal',
@@ -314,7 +338,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmAttract',
     name: 'TM45 Attract',
-    description: 'Infatuates foes of the opposite gender.',
+    category: 'tms',
     price: 3_000,
     stockCost: 300_000_000,
     sprite: 'tm-normal',
@@ -322,7 +346,7 @@ export const ITEMS: Item[] = [
   {
     id: 'hpUp',
     name: 'HP Up',
-    description: 'Raises base HP. Pricey, and serious trainers buy them by the box.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'hp-up',
@@ -330,7 +354,7 @@ export const ITEMS: Item[] = [
   {
     id: 'protein',
     name: 'Protein',
-    description: 'Raises base Attack.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'protein',
@@ -338,7 +362,7 @@ export const ITEMS: Item[] = [
   {
     id: 'iron',
     name: 'Iron',
-    description: 'Raises base Defense.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'iron',
@@ -346,7 +370,7 @@ export const ITEMS: Item[] = [
   {
     id: 'calcium',
     name: 'Calcium',
-    description: 'Raises base Special Attack.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'calcium',
@@ -354,7 +378,7 @@ export const ITEMS: Item[] = [
   {
     id: 'zinc',
     name: 'Zinc',
-    description: 'Raises base Special Defense.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'zinc',
@@ -362,7 +386,7 @@ export const ITEMS: Item[] = [
   {
     id: 'carbos',
     name: 'Carbos',
-    description: 'Raises base Speed.',
+    category: 'vitamins',
     price: 9_800,
     stockCost: 980_000_000,
     sprite: 'carbos',
@@ -370,7 +394,7 @@ export const ITEMS: Item[] = [
   {
     id: 'fullHeal',
     name: 'Full Heal',
-    description: 'Cures any status at once. Why carry five bottles?',
+    category: 'statusHeals',
     price: 600,
     stockCost: 3_000_000_000,
     sprite: 'full-heal',
@@ -378,7 +402,7 @@ export const ITEMS: Item[] = [
   {
     id: 'tmHyperBeam',
     name: 'TM15 Hyper Beam',
-    description: 'The most powerful move money can buy. Needs a turn to recharge.',
+    category: 'tms',
     price: 7_500,
     stockCost: 750_000_000,
     sprite: 'tm-normal',
@@ -386,7 +410,7 @@ export const ITEMS: Item[] = [
   {
     id: 'maxRepel',
     name: 'Max Repel',
-    description: 'The longest-lasting Repel. Victory Road regulars swear by it.',
+    category: 'fieldItems',
     price: 700,
     stockCost: 4_000_000_000,
     sprite: 'max-repel',
@@ -394,7 +418,7 @@ export const ITEMS: Item[] = [
   {
     id: 'hyperPotion',
     name: 'Hyper Potion',
-    description: 'Restores 200 HP. Silph Co. ships them straight to your shelves.',
+    category: 'potions',
     price: 1_200,
     stockCost: 60_000_000_000,
     sprite: 'hyper-potion',
@@ -402,7 +426,7 @@ export const ITEMS: Item[] = [
   {
     id: 'ultraBall',
     name: 'Ultra Ball',
-    description: 'The Safari Zone crowd pays anything for a better catch.',
+    category: 'pokeBalls',
     price: 1_200,
     stockCost: 8_000_000_000,
     sprite: 'ultra-ball',
@@ -410,7 +434,7 @@ export const ITEMS: Item[] = [
   {
     id: 'maxPotion',
     name: 'Max Potion',
-    description: 'Fully restores HP. The Elite Four does not go easy.',
+    category: 'potions',
     price: 2_500,
     stockCost: 3_000_000_000_000,
     sprite: 'max-potion',
@@ -418,7 +442,7 @@ export const ITEMS: Item[] = [
   {
     id: 'fullRestore',
     name: 'Full Restore',
-    description: 'HP and status in one bottle. The last stop before the Champion.',
+    category: 'potions',
     price: 3_000,
     stockCost: 4_000_000_000_000,
     sprite: 'full-restore',

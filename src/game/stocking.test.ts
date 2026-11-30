@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { ITEMS } from './items'
+import { ITEM_CATEGORIES, ITEMS } from './items'
 import { CELADON_FLOORS, LOCATIONS, locationById, newStock, PLAYABLE_LOCATIONS } from './locations'
 import {
+  groupByCategory,
   saleValue,
   STARTING_ITEM,
   stockBonus,
@@ -177,14 +178,36 @@ describe('stockSections', () => {
   })
 })
 
+describe('groupByCategory', () => {
+  it('has no groups for no offers', () => {
+    expect(groupByCategory([])).toEqual([])
+  })
+
+  it('puts every Kanto item in exactly one group, with every type in order', () => {
+    const offers = stockOffers(PLAYABLE_LOCATIONS, CELADON_FLOORS.length)
+    const groups = groupByCategory(offers)
+
+    expect(groups.flatMap((group) => group.offers)).toHaveLength(offers.length)
+    expect(groups.map((group) => group.label)).toEqual(
+      ITEM_CATEGORIES.map((category) => category.label),
+    )
+  })
+})
+
 describe('stockBoard', () => {
-  it('splits offers into sections still to stock and a stocked list', () => {
-    const board = stockBoard(stockOffers(3, 1), 1, ['antidote', 'repel'])
+  it('splits offers into sections still to stock and stocked groups', () => {
+    const board = stockBoard(stockOffers(3, 1), 1, ['antidote', 'repel', 'escapeRope'])
 
     expect(board.toStock.map((section) => section.offers.map((offer) => offer.item.id))).toEqual([
-      ['pokeBall', 'paralyzeHeal', 'awakening', 'burnHeal', 'escapeRope'],
+      ['pokeBall', 'paralyzeHeal', 'awakening', 'burnHeal'],
     ])
-    expect(board.stocked.map((offer) => offer.item.id)).toEqual(['antidote', 'repel'])
+    expect(
+      board.stocked.map((group) => [group.label, group.offers.map((offer) => offer.item.id)]),
+    ).toEqual([
+      ['Status heals', ['antidote']],
+      ['Repels and ropes', ['repel', 'escapeRope']],
+    ])
+    expect(board.stockedCount).toBe(3)
   })
 
   it('drops a floor once everything on it is stocked', () => {
