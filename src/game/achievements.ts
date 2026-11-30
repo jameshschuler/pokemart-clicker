@@ -279,6 +279,17 @@ export function tiersReached(achievement: Achievement, progress: number): number
   return achievement.tiers.filter((tier) => progress >= tier.goal).length
 }
 
+export function isComplete(achievement: Achievement, earned: EarnedAchievements): boolean {
+  return earned[achievement.id] === achievement.tiers.length
+}
+
+/** Achievements still to finish first, completed ones last, each group in catalog order. */
+export function completedLast(earned: EarnedAchievements): Achievement[] {
+  return ACHIEVEMENTS.toSorted(
+    (left, right) => Number(isComplete(left, earned)) - Number(isComplete(right, earned)),
+  )
+}
+
 /** Earned tiers never go down. Returns `earned` unchanged when nothing new was reached. */
 export function checkAchievements(state: GameState): EarnedAchievements {
   const { achievements: earned } = state
