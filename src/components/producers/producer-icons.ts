@@ -1,5 +1,6 @@
 import {
   BikeIcon,
+  Building2Icon,
   CherryIcon,
   CupSodaIcon,
   DiscIcon,
@@ -62,8 +63,12 @@ export const PRODUCER_ART: Record<ProducerId, ProducerArt> = {
     icon: CherryIcon,
     tint: 'border-pink-300 bg-pink-50 text-pink-600 dark:border-pink-800 dark:bg-pink-950/40 dark:text-pink-400',
   },
+  regionalOffice: {
+    icon: Building2Icon,
+    tint: 'border-yellow-300 bg-yellow-50 text-yellow-700 dark:border-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-400',
+  },
   researchLab: {
     icon: MicroscopeIcon,
-    tint: 'border-yellow-300 bg-yellow-50 text-yellow-700 dark:border-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-400',
+    tint: 'border-lime-300 bg-lime-50 text-lime-700 dark:border-lime-800 dark:bg-lime-950/40 dark:text-lime-400',
   },
 }

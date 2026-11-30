@@ -130,13 +130,21 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Bumper Crop',
     'Kanto Breadbasket',
   ],
+  regionalOffice: [
+    'First Desk',
+    'Corner Office',
+    'Board Meeting',
+    'Card Key',
+    'Top Floor',
+    'Master Ball',
+  ],
   researchLab: [
     'First Prototype',
     'Lab Notebook',
     'Peer Review',
-    'Silph Scope',
-    'Card Key',
-    'Master Ball',
+    'Helix Fossil',
+    'Old Amber',
+    'Mansion Journals',
   ],
 }
 

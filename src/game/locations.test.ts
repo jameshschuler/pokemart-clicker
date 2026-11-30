@@ -163,6 +163,7 @@ describe('nextLocation', () => {
     [6, 'celadon'],
     [7, 'fuchsia'],
     [8, 'saffron'],
+    [9, 'cinnabar'],
   ])('with %i locations open is %s', (martsOwned, expected) => {
     expect(nextLocation(martsOwned)?.id).toBe(expected)
   })
