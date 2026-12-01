@@ -172,9 +172,9 @@ Same pattern as Viridian: open the location, stock its items, buy its register u
 
 **Producer 5: Delivery Truck** (after the Employee). ₽130,000, 260 sales/s, Cookie Clicker's fifth-step shape. It hauls stock up the road to Pewter and Mt. Moon orders back.
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Delivery Truck | First Haul | Loading Dock | Convoy | Route 3 Traffic | Mt. Moon Express | Kanto Freight Line |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Delivery Truck | First Haul | Loading Dock | Convoy | Route 3 Traffic | Eighteen Wheels | Mt. Moon Express | Kanto Freight Line |
 
 ### Step 4b: Cerulean (built)
 
@@ -188,9 +188,9 @@ Same pattern again. The sim (3 clicks a second) opens Cerulean at about 23 minut
 | Register upgrade | Register Upgrade 6, ₽600,000 |
 | Producer 6 | Medicine Lab: ₽1,400,000, 1,400 sales/s, Cookie Clicker's sixth-step shape |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Medicine Lab | First Batch | Lab Coats | Bubbling Beakers | Cerulean Formula | Full Restore | Kanto Pharmacy |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Medicine Lab | First Batch | Lab Coats | Bubbling Beakers | Cerulean Formula | Hyper Potency | Full Restore | Kanto Pharmacy |
 
 ### Step 4c: Vermilion (built)
 
@@ -204,9 +204,9 @@ Same pattern again. The sim (3 clicks a second) opens Vermilion at about 36 minu
 | Register upgrade | Register Upgrade 7, ₽15M |
 | Producer 7 | Trader: ₽20M, 7,800 sales/s, Cookie Clicker's seventh-step shape. A business partner, not staff, so the Employee stays the only person you hire. It's the last transport producer. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Trader | All Aboard | Full Manifest | Cargo Hold | Harbor Master | Seafoam Crossing | Kanto Fleet |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Trader | All Aboard | Full Manifest | Cargo Hold | Harbor Master | S.S. Anne Contract | Seafoam Crossing | Kanto Fleet |
 
 ### Step 4d: Lavender (built)
 
@@ -220,9 +220,9 @@ Same pattern again. The sim (3 clicks a second) opens Lavender at about 50 minut
 | Register upgrades | Register Upgrades 8 (₽100M) and 9 (₽150M) |
 | Producer 8 | Factory: ₽330M, 44,000 sales/s, Cookie Clicker's eighth-step shape. It sits on Route 8 outside Lavender. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Mass Production | Silph Co. Rival |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Three Shifts | Mass Production | Silph Co. Rival |
 
 ### Step 4e: Celadon (built)
 
@@ -248,9 +248,9 @@ Celadon is the flagship: the **Celadon City Department Store**, with floors you 
 
 **Eevee easter egg.** In FRLG, Eevee waits in a Poké Ball at the top of Celadon Mansion, through the back door. Here, clicking Celadon's dot on the route map 5 times once Celadon is open finds it, with nothing in the UI to hint at it. That earns the hidden achievement "Back Door of the Mansion", and Eevee starts wandering along the bottom of the screen. Clicking it offers to evolve it with a stocked Fire, Water or Thunder Stone into Flareon, Vaporeon or Jolteon. The Leaf Stone doesn't evolve Eevee in Gen 3. Evolving is one-way, so a save gets one evolution and its hidden achievement. Like every achievement, each adds +1% to the franchise bonus; nothing else changes. Reduced-motion users get an Eevee that stays put.
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Pressing Matters | Disc Jockey | Every Move in Kanto |
 
 ### Step 4f: Fuchsia (built)
 
@@ -264,9 +264,9 @@ Back to the usual pattern after Celadon. The sim (3 clicks a second) opens Fuchs
 | Register upgrade | Register Upgrade 12, ₽25B |
 | Producer 10 | Berry Farm: ₽20B, 1.6M sales/s, Cookie Clicker's tenth-step sales (its ₽75B cost scaled down like the TM Plant's). Gen 3 marts don't sell Berries, so it's a new product line grown in the fields outside the Safari Zone. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Oran Groves | Bumper Crop | Kanto Breadbasket |
 
 ### Step 4g: Saffron (built)
 
@@ -280,9 +280,9 @@ Saffron is Silph Co.'s home. The sim (3 clicks a second) opens Saffron at about 
 | Register upgrades | Register Upgrades 13 (₽200B), 14 (₽300B) and 15 (₽450B) |
 | Producer 11 | Regional Office: ₽150B, 10M sales/s, Cookie Clicker's eleventh-step sales (its ₽1T cost scaled down like the last two). Silph Co.'s headquarters is an office tower, and a growing chain opens an office for each district of marts. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Top Floor | Master Ball |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Middle Management | Top Floor | Master Ball |
 
 ### Step 4h: Cinnabar (built)
 
@@ -296,9 +296,9 @@ Cinnabar is home to the Pokémon Lab. Its mart adds no new items, and its locati
 | Register upgrade | Register Upgrade 16, ₽1.5T |
 | Producer 12 | Research Lab: ₽1.3T, 65M sales/s, Cookie Clicker's twelfth-step sales (its ₽14T cost scaled down). It was first planned for Saffron and moved here, since the Pokémon Lab is where research happens in Kanto. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Old Amber | Mansion Journals |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Dome Fossil | Old Amber | Mansion Journals |
 
 ### Step 4i: Indigo Plateau (built)
 
@@ -312,9 +312,9 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 | Register upgrade | Register Upgrade 17, ₽10T |
 | Producer 13 | Stadium: ₽10T, 430M sales/s, Cookie Clicker's thirteenth-step sales (its ₽170T cost scaled down). Stadiums sell food, drinks and League gear to the crowds at the biggest battles. |
 
-| Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-|---|---|---|---|---|---|---|
-| Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Elite Four | Hall of Fame |
+| Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+|---|---|---|---|---|---|---|---|
+| Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Standing Room Only | Elite Four | Hall of Fame |
 
 ### Backlog
 
@@ -336,23 +336,23 @@ The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, 
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
 - The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open. The League card takes its place.
-- Achievements (95 tiers): one per producer for owning 1 / 25 / 50 / 100 / 500 / 1,000, plus customers served, total earned, every register upgrade, the five League wins, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly six tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
+- Achievements (108 tiers): one per producer for owning 1 / 25 / 50 / 100 / 250 / 500 / 1,000, plus customers served, total earned, every register upgrade, the five League wins, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly seven tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
 
-  | Producer | 1 | 25 | 50 | 100 | 500 | 1,000 |
-  |---|---|---|---|---|---|---|
-  | Helping Hand | Grand Opening | Extra Hands | Many Hands | All Hands on Deck | Hand Over Fist | Thousand Hands |
-  | Delivery Bike | First Delivery | Bike Shop Regular | Pedal Pushers | Route 1 Rush Hour | Cycling Road Club | Fleet of a Thousand |
-  | Vending Machine | Coin Slot | Vending Row | Rooftop Envy | Thirst Quenched | Machine Kingdom | Every Corner Covered |
-  | Employee | First Hire | Full Shift | Night Crew | Shelf Command | Stockroom Army | Silph-Sized Staff |
-  | Delivery Truck | First Haul | Loading Dock | Convoy | Route 3 Traffic | Mt. Moon Express | Kanto Freight Line |
-  | Medicine Lab | First Batch | Lab Coats | Bubbling Beakers | Cerulean Formula | Full Restore | Kanto Pharmacy |
-  | Trader | All Aboard | Full Manifest | Cargo Hold | Harbor Master | Seafoam Crossing | Kanto Fleet |
-  | Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Mass Production | Silph Co. Rival |
-  | TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Disc Jockey | Every Move in Kanto |
-  | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Bumper Crop | Kanto Breadbasket |
-  | Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Top Floor | Master Ball |
-  | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Old Amber | Mansion Journals |
-  | Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Elite Four | Hall of Fame |
+  | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
+  |---|---|---|---|---|---|---|---|
+  | Helping Hand | Grand Opening | Extra Hands | Many Hands | All Hands on Deck | Hands Down | Hand Over Fist | Thousand Hands |
+  | Delivery Bike | First Delivery | Bike Shop Regular | Pedal Pushers | Route 1 Rush Hour | Bell Ringers | Cycling Road Club | Fleet of a Thousand |
+  | Vending Machine | Coin Slot | Vending Row | Rooftop Envy | Thirst Quenched | Exact Change Only | Machine Kingdom | Every Corner Covered |
+  | Employee | First Hire | Full Shift | Night Crew | Shelf Command | Employee of the Month | Stockroom Army | Silph-Sized Staff |
+  | Delivery Truck | First Haul | Loading Dock | Convoy | Route 3 Traffic | Eighteen Wheels | Mt. Moon Express | Kanto Freight Line |
+  | Medicine Lab | First Batch | Lab Coats | Bubbling Beakers | Cerulean Formula | Hyper Potency | Full Restore | Kanto Pharmacy |
+  | Trader | All Aboard | Full Manifest | Cargo Hold | Harbor Master | S.S. Anne Contract | Seafoam Crossing | Kanto Fleet |
+  | Factory | First Pressing | Assembly Line | Night Shift | Quality Control | Three Shifts | Mass Production | Silph Co. Rival |
+  | TM Plant | First Disc | Move Tutor | Hyper Beam Batch | Burn Rate | Pressing Matters | Disc Jockey | Every Move in Kanto |
+  | Berry Farm | First Harvest | Berry Patch | Orchard Rows | Safari Fields | Oran Groves | Bumper Crop | Kanto Breadbasket |
+  | Regional Office | First Desk | Corner Office | Board Meeting | Card Key | Middle Management | Top Floor | Master Ball |
+  | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Dome Fossil | Old Amber | Mansion Journals |
+  | Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Standing Room Only | Elite Four | Hall of Fame |
 - Register upgrades: numbered (Register Upgrade 1–17) for now, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (1 in Pallet; 2 and 3 in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
 - Every Kanto location can open (`PLAYABLE_LOCATIONS`).
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.

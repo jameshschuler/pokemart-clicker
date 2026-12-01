@@ -29,7 +29,7 @@ describe('achievement data', () => {
   })
 
   it('counts every tier in the total', () => {
-    expect(TOTAL_ACHIEVEMENT_TIERS).toBe(95)
+    expect(TOTAL_ACHIEVEMENT_TIERS).toBe(108)
   })
 })
 
@@ -114,8 +114,10 @@ describe('producer achievements', () => {
     [24, 1],
     [25, 2],
     [100, 4],
-    [999, 5],
-    [1_000, 6],
+    [249, 4],
+    [250, 5],
+    [999, 6],
+    [1_000, 7],
   ])('with %i owned is %i tiers', (owned, expected) => {
     const base = initialState()
     const producers = { ...emptyProducers(), deliveryBike: owned }
@@ -134,7 +136,8 @@ describe('producer achievements', () => {
 
   it.each([
     [0, 'Buy your first Employee.'],
-    [5, 'Own 1,000 Employees.'],
+    [4, 'Own 250 Employees.'],
+    [6, 'Own 1,000 Employees.'],
   ])('describes tier %i as "%s"', (tier, expected) => {
     const clerk = ACHIEVEMENTS.find((achievement) => achievement.id === 'employeeOwned')
 

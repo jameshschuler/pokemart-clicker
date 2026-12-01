@@ -46,10 +46,10 @@ export interface Achievement {
 export type EarnedAchievements = Record<AchievementId, number>
 
 /** How many of a producer each of its achievement tiers needs. */
-export const PRODUCER_GOALS = [1, 25, 50, 100, 500, 1_000]
+export const PRODUCER_GOALS = [1, 25, 50, 100, 250, 500, 1_000]
 
 /** One name per goal in PRODUCER_GOALS. */
-type TierNames = [string, string, string, string, string, string]
+type TierNames = [string, string, string, string, string, string, string]
 
 /** Tier names for owning each producer. */
 const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
@@ -58,6 +58,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Extra Hands',
     'Many Hands',
     'All Hands on Deck',
+    'Hands Down',
     'Hand Over Fist',
     'Thousand Hands',
   ],
@@ -66,6 +67,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Bike Shop Regular',
     'Pedal Pushers',
     'Route 1 Rush Hour',
+    'Bell Ringers',
     'Cycling Road Club',
     'Fleet of a Thousand',
   ],
@@ -74,6 +76,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Vending Row',
     'Rooftop Envy',
     'Thirst Quenched',
+    'Exact Change Only',
     'Machine Kingdom',
     'Every Corner Covered',
   ],
@@ -82,6 +85,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Full Shift',
     'Night Crew',
     'Shelf Command',
+    'Employee of the Month',
     'Stockroom Army',
     'Silph-Sized Staff',
   ],
@@ -90,6 +94,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Loading Dock',
     'Convoy',
     'Route 3 Traffic',
+    'Eighteen Wheels',
     'Mt. Moon Express',
     'Kanto Freight Line',
   ],
@@ -98,6 +103,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Lab Coats',
     'Bubbling Beakers',
     'Cerulean Formula',
+    'Hyper Potency',
     'Full Restore',
     'Kanto Pharmacy',
   ],
@@ -106,6 +112,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Full Manifest',
     'Cargo Hold',
     'Harbor Master',
+    'S.S. Anne Contract',
     'Seafoam Crossing',
     'Kanto Fleet',
   ],
@@ -114,6 +121,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Assembly Line',
     'Night Shift',
     'Quality Control',
+    'Three Shifts',
     'Mass Production',
     'Silph Co. Rival',
   ],
@@ -122,6 +130,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Move Tutor',
     'Hyper Beam Batch',
     'Burn Rate',
+    'Pressing Matters',
     'Disc Jockey',
     'Every Move in Kanto',
   ],
@@ -130,6 +139,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Berry Patch',
     'Orchard Rows',
     'Safari Fields',
+    'Oran Groves',
     'Bumper Crop',
     'Kanto Breadbasket',
   ],
@@ -138,6 +148,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Corner Office',
     'Board Meeting',
     'Card Key',
+    'Middle Management',
     'Top Floor',
     'Master Ball',
   ],
@@ -146,6 +157,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Lab Notebook',
     'Peer Review',
     'Helix Fossil',
+    'Dome Fossil',
     'Old Amber',
     'Mansion Journals',
   ],
@@ -154,6 +166,7 @@ const PRODUCER_TIER_NAMES: Record<ProducerId, TierNames> = {
     'Packed Stands',
     'Eight Badges',
     'Victory Road',
+    'Standing Room Only',
     'Elite Four',
     'Hall of Fame',
   ],
