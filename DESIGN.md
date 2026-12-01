@@ -89,6 +89,18 @@ Opening a location unlocks its items to stock, may unlock the next producer, and
 
 Costs aim for a payback of a few minutes for someone clicking about 3 times a second at the income they'd have when the location opens, and get tuned with the pacing sim.
 
+### Producer upgrades (designed, not built)
+
+One-time purchases that make a single producer better, like Cookie Clicker's upgrades that double grandmas or farms. They give the mid and late game more choices than the next producer or location.
+
+- **Four per producer,** unlocked at 1, 10, 25 and 50 owned: 52 in all. In a normal Kanto run the sim ends with about 60 of each early producer and 20–25 of each late one, so every producer gets its first upgrade and the late ones reach two or three. Later regions can add tiers at 100, 150 and up.
+- **Each one doubles that producer's sales.** Four make it ×16. This is the biggest change to income since the franchise rework: every location and League requirement would be met far sooner, so building it includes retuning those costs with the pacing sim.
+- **Cost** is a multiple of the producer's base cost that rises with each tier. The multiples come from the sim, aiming for a payback of a few minutes when each unlocks.
+- **Names are numbered for now** ("Employee Upgrade 1" to "4"), like the register upgrades. Real names come later in one batch.
+- **One Upgrades card.** The Register upgrades card becomes Upgrades and lists every unlocked upgrade you don't own yet, register and producer alike, cheapest first.
+- **Saves** gain the list of producer upgrades bought. Loading keeps only ones that exist and are unlocked.
+- Location perks and the Poké Ball general upgrades can reuse the same system later.
+
 ### Build order
 
 1. Swap the Clerk for the **Flyer**, make producers franchise-wide, hide the catalog. Saves reset. (Done.)
@@ -314,7 +326,6 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 - **Minigames:** games like the ones in the main series, such as Voltorb Flip and the Game Corner slots. They'd use our own rules and art, not copies of the originals. Where they live (Celadon's Game Corner is the obvious fit), what they cost to play and what they pay out aren't decided yet.
 - **Income achievements:** tiers for reaching ₽/s milestones, like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. The goals and names wait until the Kanto income curve is set.
 - **Financial producer:** something like Cookie Clicker's Bank: a bank, shares or a stock listing for the franchise. "Stock" already means stocking items, so a name like Shares, Investment Fund or PokéMart IPO avoids the clash. It should still be something you'd own many of. Where it sits on the ladder isn't decided.
-- **Producer upgrades:** one-time purchases that make a single producer better, like Cookie Clicker's upgrades that double grandmas or farms. Each producer would get a few, unlocked by how many you own (for example at 1, 5, 25 and 50). Names, costs and how they're shown aren't decided.
 - **General upgrades:** one-time boosts to all income, like Cookie Clicker's cookie upgrades. Poké Ball kinds could be the theme (Net Ball, Dive Ball, Luxury Ball and so on), each one a small +% to everything. Items already raise the sale value, so these need to feel different, for example by unlocking on lifetime earnings instead of locations.
 - **Rare Candies:** a slow, rare resource, like Cookie Clicker's sugar lumps. One could grow every day of real time, or drop rarely from sales. Spending one levels up a producer, the way a Rare Candy levels up a Pokémon, for a lasting boost. How they're earned, what a level gives and whether they survive prestige aren't decided.
 - **Click sound effects:** a short register sound on each click, with a mute toggle that's saved. Fast clicking needs the sound to overlap or throttle so it doesn't stutter.
