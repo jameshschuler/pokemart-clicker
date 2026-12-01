@@ -28,3 +28,13 @@ describe('nextTrainer', () => {
     expect(nextTrainer(martsOwned, leagueWins)?.id).toBe(expected)
   })
 })
+
+describe('Champion', () => {
+  it('shows all three final starters', () => {
+    expect(LEAGUE.at(-1)?.aces.map((ace) => ace.name)).toEqual([
+      'Venusaur',
+      'Charizard',
+      'Blastoise',
+    ])
+  })
+})

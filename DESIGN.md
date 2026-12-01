@@ -551,7 +551,7 @@ Beating the region's **Pokémon League** unlocks **Expand to next region**: rese
 - Five battles in order: Lorelei, Bruno, Agatha, Lance, then the Champion. One at a time, and you can't skip ahead.
 - Each battle works like opening a location: it needs an income level, then costs ₽ to start. Both rise each time.
 - Each win earns a League achievement tier and +10% all sales, so +50% for the whole League, until the next reset.
-- A card under the route map, where the next-location card was, shows the next trainer with their signature Pokémon (Lapras, Machamp, Gengar, Dragonite, and Pidgeot for the Champion; PokeAPI has no trainer art), the requirements and a Challenge button, plus a row of five marks that turn green as you win. After the Champion it reads "Kanto Champion".
+- A card under the route map, where the next-location card was, shows the next trainer with their signature Pokémon (Lapras, Machamp, Gengar, Dragonite, and all three final starters for the Champion, since the rival's starter depends on yours; PokeAPI has no trainer art), the requirements and a Challenge button, plus a row of five marks that turn green as you win. After the Champion it reads "Kanto Champion".
 
   | Battle | Needs | Costs | League tier |
   |---|---|---|---|
