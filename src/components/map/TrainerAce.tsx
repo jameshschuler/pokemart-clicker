@@ -9,10 +9,15 @@ interface TrainerAceProps {
 
 export function TrainerAce({ trainer, className }: TrainerAceProps) {
   return (
-    <img
-      src={pokemonSpriteUrl(trainer.ace.dexNumber)}
-      alt={`${trainer.name}'s ${trainer.ace.name}`}
-      className={cn('shrink-0 [image-rendering:pixelated]', className)}
-    />
+    <span className="flex shrink-0">
+      {trainer.aces.map((ace) => (
+        <img
+          key={ace.dexNumber}
+          src={pokemonSpriteUrl(ace.dexNumber)}
+          alt={`${trainer.name}'s ${ace.name}`}
+          className={cn('shrink-0 [image-rendering:pixelated]', className)}
+        />
+      ))}
+    </span>
   )
 }
