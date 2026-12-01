@@ -290,31 +290,25 @@ describe('openRequirements', () => {
 })
 
 describe('format', () => {
-  it('formats money', () => {
-    expect(formatMoney(999.9)).toBe('999')
-    expect(formatMoney(12_345)).toBe('12,345')
-    expect(formatMoney(1_234_567)).toBe('1.23M')
-    expect(formatMoney(45_600_000_000)).toBe('45.6B')
-  })
-
   it.each([
-    [999_999_999, '999M'],
-    [9_999_999, '9.99M'],
-    [1_150_000, '1.15M'],
-    [1e9, '1.00B'],
-  ])('formatMoney truncates %d to %s without overflowing its suffix', (value, expected) => {
-    expect(formatMoney(value)).toBe(expected)
-  })
-
-  it.each([
+    [999.9, '999'],
+    [12_345, '12,345'],
     [999_999, '999,999'],
     [1_234_567, '1.234 million'],
     [45_600_000_000, '45.600 billion'],
     [20_626_999_999, '20.626 billion'],
     [11_500_000_000_000_000, '11.500 quadrillion'],
     [1e36, '1000.000 decillion'],
-  ])('formatMoney in the long style shows %d as %s', (value, expected) => {
-    expect(formatMoney(value, 'long')).toBe(expected)
+  ])('formatMoney shows %d as %s', (value, expected) => {
+    expect(formatMoney(value)).toBe(expected)
+  })
+
+  it.each([
+    [999_999_999_999, '999.999 billion'],
+    [1_150_000, '1.150 million'],
+    [1e9, '1.000 billion'],
+  ])('formatMoney truncates %d to %s without overflowing its word', (value, expected) => {
+    expect(formatMoney(value)).toBe(expected)
   })
 
   it.each([
@@ -336,7 +330,7 @@ describe('format', () => {
   it.each([
     [60.75, '₽61'],
     [115, '₽115'],
-    [1_400_000, '₽1.40M'],
+    [1_400_000, '₽1.400 million'],
   ])('prices %d as %s', (cost, expected) => {
     expect(formatPrice(cost)).toBe(expected)
   })
@@ -345,7 +339,7 @@ describe('format', () => {
     expect(formatRate(0.1)).toBe('0.1')
     expect(formatRate(34.25)).toBe('34.3')
     expect(formatRate(1_500)).toBe('1,500')
-    expect(formatRate(212_054_000_000, 'long')).toBe('212.054 billion')
+    expect(formatRate(212_054_000_000)).toBe('212.054 billion')
   })
 })
 

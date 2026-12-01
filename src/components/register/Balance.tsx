@@ -19,10 +19,10 @@ export function Balance() {
         onClick={() => setShowWhole((whole) => !whole)}
         className="block max-w-full rounded-md text-left font-mono text-3xl font-semibold tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
-        ₽{showWhole ? formatWholeMoney(coins) : formatMoney(coins, 'long')}
+        ₽{showWhole ? formatWholeMoney(coins) : formatMoney(coins)}
       </button>
       <p className="text-sm text-muted-foreground tabular-nums">
-        ₽{formatRate(perSecond, 'long')} per second
+        ₽{formatRate(perSecond)} per second
       </p>
     </div>
   )

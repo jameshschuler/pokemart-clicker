@@ -7,7 +7,7 @@ interface RequirementsProps {
   hasIncome: boolean
   cost: number
   hasCoins: boolean
-  /** What paying the cost does, as in "₽20T to challenge". */
+  /** What paying the cost does, as in "₽20.000 trillion to challenge". */
   action: string
 }
 

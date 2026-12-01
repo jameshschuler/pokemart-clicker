@@ -37,7 +37,9 @@ export function StockTile({ offer }: StockTileProps) {
           height={32}
           className="size-8 [image-rendering:pixelated]"
         />
-        <span className="max-w-full truncate font-mono text-xs tabular-nums">{price}</span>
+        <span className="max-w-full text-center font-mono text-xs leading-tight whitespace-normal tabular-nums">
+          {price}
+        </span>
       </TooltipTrigger>
       <TooltipContent className="flex max-w-64 flex-col gap-0.5">
         <span className="font-medium">{item.name}</span>

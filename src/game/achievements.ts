@@ -218,11 +218,11 @@ export const ACHIEVEMENTS: Achievement[] = [
         name: 'Pocket Money',
         description: 'Earn ₽1,000 in total.',
       },
-      { goal: 1e6, name: 'Millionaire', description: 'Earn ₽1M in total.' },
+      { goal: 1e6, name: 'Millionaire', description: 'Earn ₽1 million in total.' },
       {
         goal: 100e6,
         name: 'Silph Shareholder',
-        description: 'Earn ₽100M in total.',
+        description: 'Earn ₽100 million in total.',
       },
     ],
     progress: (state) => totalEarned(state.stats),
@@ -259,7 +259,7 @@ export const ACHIEVEMENTS: Achievement[] = [
       {
         goal: 1e6,
         name: 'Idle Hands',
-        description: 'Earn ₽1M while you were away.',
+        description: 'Earn ₽1 million while you were away.',
       },
     ],
     progress: (state) => state.stats.awayEarnings,

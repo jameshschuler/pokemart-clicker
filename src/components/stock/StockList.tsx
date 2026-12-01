@@ -34,7 +34,7 @@ export function StockList() {
           <h3 className="px-2 text-xs font-medium text-muted-foreground">
             {section.floor ?? 'To stock'}
           </h3>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
             {section.offers.map((offer) => (
               <li key={offer.item.id}>
                 <StockTile offer={offer} />
