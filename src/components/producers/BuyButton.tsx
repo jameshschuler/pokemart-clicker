@@ -41,12 +41,14 @@ export function BuyButton({ producer, owned, amount }: BuyButtonProps) {
             focusableWhenDisabled
             onClick={() => buyProducer(producer.id, amount)}
             aria-label={`Buy ${count} ${producer.name} for ${price}`}
-            className="h-auto w-16 flex-col gap-0 px-1 py-1 tabular-nums aria-disabled:active:translate-y-0 aria-disabled:opacity-40 aria-disabled:hover:bg-background dark:aria-disabled:hover:bg-input/30"
+            className="h-auto w-20 flex-col gap-0 px-1 py-1 tabular-nums aria-disabled:active:translate-y-0 aria-disabled:opacity-40 aria-disabled:hover:bg-background dark:aria-disabled:hover:bg-input/30"
           />
         }
       >
         <span className="text-xs font-medium">{label}</span>
-        <span className="font-mono text-xs text-muted-foreground">{price}</span>
+        <span className="text-center font-mono text-xs leading-tight whitespace-normal text-muted-foreground">
+          {price}
+        </span>
       </TooltipTrigger>
       <TooltipContent>
         <ReadyIn cost={cost} className="text-background" />
