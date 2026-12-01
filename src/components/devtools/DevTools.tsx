@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { debugCommands } from '@/game/debug'
 import { formatMoney } from '@/game/format'
+import { LEAGUE, leagueStarted } from '@/game/league'
 import {
   CELADON_FLOORS,
   isLocationOpen,
@@ -24,8 +25,12 @@ import { AWAY_PRESETS, MONEY_PRESETS } from './dev-presets'
 import { DevToolsSection } from './DevToolsSection'
 
 export function DevTools() {
-  const { martsOwned, floorsOpen } = useGame(
-    useShallow((state) => ({ martsOwned: state.martsOwned, floorsOpen: state.floorsOpen })),
+  const { martsOwned, floorsOpen, leagueWins } = useGame(
+    useShallow((state) => ({
+      martsOwned: state.martsOwned,
+      floorsOpen: state.floorsOpen,
+      leagueWins: state.leagueWins,
+    })),
   )
   const celadonOpen = isLocationOpen('celadon', martsOwned)
 
@@ -88,6 +93,21 @@ export function DevTools() {
               onClick={() => debugCommands.openFloors(index + 1)}
             >
               {shortFloorName(floor)}
+            </Button>
+          ))}
+        </DevToolsSection>
+
+        <DevToolsSection title="League battles won">
+          {LEAGUE.map((trainer, index) => (
+            <Button
+              key={trainer.id}
+              size="sm"
+              variant={index < leagueWins ? 'secondary' : 'outline'}
+              aria-pressed={index + 1 === leagueWins}
+              disabled={!leagueStarted(martsOwned)}
+              onClick={() => debugCommands.winBattles(index + 1)}
+            >
+              {trainer.name}
             </Button>
           ))}
         </DevToolsSection>

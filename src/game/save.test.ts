@@ -73,6 +73,14 @@ describe('loadGame repairs bad values', () => {
     ['Eevee before Celadon opens', { martsOwned: 6, eevee: 'eevee' }, { eevee: null }],
     ['an unknown Eevee form', { martsOwned: 7, eevee: 'umbreon' }, { eevee: null }],
     ['an evolved Eevee', { martsOwned: 7, eevee: 'vaporeon' }, { eevee: 'vaporeon' }],
+    [
+      'League wins before Indigo Plateau opens',
+      { martsOwned: 10, leagueWins: 2 },
+      { leagueWins: 0 },
+    ],
+    ['too many League wins', { martsOwned: 11, leagueWins: 9 }, { leagueWins: 5 }],
+    ['non-numeric League wins', { martsOwned: 11, leagueWins: 'all' }, { leagueWins: 0 }],
+    ['a save from before the League', { martsOwned: 11, leagueWins: undefined }, { leagueWins: 0 }],
   ])('fixes %s', (_, saved, expected) => {
     storeSave({ ...initialState(), ...saved })
 

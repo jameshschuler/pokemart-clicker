@@ -1,5 +1,6 @@
 import type { EarnedAchievements } from './achievements'
 import type { ItemId } from './items'
+import { type LeagueTrainer, nextTrainer } from './league'
 import { type MartLocation, nextLocation } from './locations'
 import { type Producer, type ProducerId, PRODUCERS } from './producers'
 import { saleValue } from './stocking'
@@ -8,6 +9,8 @@ import type { RegisterUpgradeId } from './upgrades'
 export const COST_GROWTH = 1.15
 export const LOCATION_BONUS = 0.05
 export const ACHIEVEMENT_BONUS = 0.01
+/** Each League battle won adds this to all sales. */
+export const LEAGUE_WIN_BONUS = 0.1
 /** Every click also serves this share of income per second from the queue. */
 export const CLICK_INCOME_SHARE = 0.01
 /** Each register upgrade adds this share of income per second to every click. */
@@ -29,6 +32,8 @@ export interface Franchise {
   martsOwned: number
   registerUpgrades: RegisterUpgradeId[]
   achievements: EarnedAchievements
+  /** League battles won, in order. */
+  leagueWins: number
 }
 
 /** Total cost of buying `count` units when `owned` are already owned. */
@@ -77,8 +82,10 @@ export function purchaseQuote(
 export interface FranchiseBonus {
   extraLocations: number
   achievementTiers: number
+  leagueWins: number
   fromLocations: number
   fromAchievements: number
+  fromLeague: number
   total: number
 }
 
@@ -86,19 +93,26 @@ export function achievementTiers(earned: EarnedAchievements): number {
   return Object.values(earned).reduce((sum, tiers) => sum + tiers, 0)
 }
 
-/** +5% per location after Pallet and +1% per achievement tier. */
-export function franchiseBonus({ martsOwned, achievements }: Franchise): FranchiseBonus {
+/** +5% per location after Pallet, +1% per achievement tier and +10% per League win. */
+export function franchiseBonus({
+  martsOwned,
+  achievements,
+  leagueWins,
+}: Franchise): FranchiseBonus {
   const extraLocations = martsOwned - 1
   const tiers = achievementTiers(achievements)
   const fromLocations = LOCATION_BONUS * extraLocations
   const fromAchievements = ACHIEVEMENT_BONUS * tiers
+  const fromLeague = LEAGUE_WIN_BONUS * leagueWins
 
   return {
     extraLocations,
     achievementTiers: tiers,
+    leagueWins,
     fromLocations,
     fromAchievements,
-    total: fromLocations + fromAchievements,
+    fromLeague,
+    total: fromLocations + fromAchievements + fromLeague,
   }
 }
 
@@ -175,4 +189,27 @@ export function openRequirements(
 export interface AwayReport {
   seconds: number
   earned: number
+}
+
+export interface ChallengeRequirements {
+  trainer: LeagueTrainer
+  hasCoins: boolean
+  hasIncome: boolean
+  ready: boolean
+}
+
+/** What's needed to battle the next League trainer, or undefined when there's no one to battle. */
+export function challengeRequirements(
+  franchise: Franchise,
+  coins: number,
+): ChallengeRequirements | undefined {
+  const trainer = nextTrainer(franchise.martsOwned, franchise.leagueWins)
+  if (!trainer) {
+    return undefined
+  }
+
+  const hasCoins = coins >= trainer.challengeCost
+  const hasIncome = incomePerSecond(franchise) >= trainer.requiredIncome
+
+  return { trainer, hasCoins, hasIncome, ready: hasCoins && hasIncome }
 }

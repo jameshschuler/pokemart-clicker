@@ -128,6 +128,54 @@ describe('openNextLocation', () => {
   })
 })
 
+describe('challengeTrainer', () => {
+  function readyForLorelei(coins: number) {
+    useGame.setState({
+      coins,
+      martsOwned: LOCATIONS.length,
+      producers: { ...emptyProducers(), stadium: 200 },
+    })
+  }
+
+  it('beats Lorelei, charges the cost and earns the first League tier', () => {
+    readyForLorelei(25e12)
+
+    useGame.getState().challengeTrainer()
+
+    expect(useGame.getState()).toMatchObject({
+      leagueWins: 1,
+      coins: 5e12,
+      achievements: { league: 1 },
+    })
+  })
+
+  it('refuses without enough coins', () => {
+    readyForLorelei(1e12)
+
+    useGame.getState().challengeTrainer()
+
+    expect(useGame.getState()).toMatchObject({ leagueWins: 0, coins: 1e12 })
+  })
+
+  it('refuses before Indigo Plateau opens', () => {
+    readyForLorelei(25e12)
+    useGame.setState({ martsOwned: LOCATIONS.length - 1 })
+
+    useGame.getState().challengeTrainer()
+
+    expect(useGame.getState().leagueWins).toBe(0)
+  })
+
+  it('stops after the Champion', () => {
+    readyForLorelei(1e15)
+    useGame.setState({ leagueWins: 5 })
+
+    useGame.getState().challengeTrainer()
+
+    expect(useGame.getState()).toMatchObject({ leagueWins: 5, coins: 1e15 })
+  })
+})
+
 describe('stockItem', () => {
   it('stocks an item from an open location and raises the sale value', () => {
     useGame.setState({ coins: 2_000, martsOwned: 2 })

@@ -4,6 +4,7 @@ import {
   AWAY_SECONDS,
   type AwayReport,
   type BuyAmount,
+  challengeRequirements,
   clickValue,
   incomePerSecond,
   openRequirements,
@@ -29,6 +30,8 @@ export interface GameState {
   /** Department Store floors open, counting the one that opens with Celadon. */
   floorsOpen: number
   eevee: EeveeForm | null
+  /** League battles won, in order. */
+  leagueWins: number
   registerUpgrades: RegisterUpgradeId[]
   stats: LifetimeStats
   achievements: EarnedAchievements
@@ -46,6 +49,7 @@ interface GameActions {
   openNextFloor: () => void
   findEevee: () => void
   evolveEevee: (form: Eeveelution) => void
+  challengeTrainer: () => void
   renameMart: (name: string) => void
   buyRegisterUpgrade: (upgradeId: RegisterUpgradeId) => void
   tick: (seconds: number) => void
@@ -69,6 +73,7 @@ export function initialState(): GameState {
     martsOwned: 1,
     floorsOpen: 1,
     eevee: null,
+    leagueWins: 0,
     registerUpgrades: [],
     stats: emptyStats(Date.now()),
     achievements: emptyAchievements(),
@@ -171,6 +176,21 @@ export const useGame = create<GameState & GameActions>()((set, get) => ({
     }
 
     set({ eevee: form, achievements: checkAchievements({ ...state, eevee: form }) })
+  },
+
+  challengeTrainer: () => {
+    const state = get()
+    const requirements = challengeRequirements(state, state.coins)
+    if (!requirements?.ready) {
+      return
+    }
+
+    const leagueWins = state.leagueWins + 1
+    set({
+      ...spend(state, requirements.trainer.challengeCost),
+      leagueWins,
+      achievements: checkAchievements({ ...state, leagueWins }),
+    })
   },
 
   renameMart: (name) => set({ martName: cleanMartName(name) }),

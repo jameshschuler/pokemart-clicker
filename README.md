@@ -24,7 +24,7 @@ Progress saves to localStorage every 10 seconds and when the tab is hidden. Use 
 
 ## Dev tools
 
-The dev server shows a wrench button in the bottom-right corner. It opens a panel for playtesting: add ₽ without counting it as earned, set how many locations and Department Store floors are open, and skip time as if you were away (15 minutes or more shows the welcome back dialog). Production builds leave it out.
+The dev server shows a wrench button in the bottom-right corner. It opens a panel for playtesting: add ₽ without counting it as earned, set how many locations and Department Store floors are open, set League battles won, and skip time as if you were away (15 minutes or more shows the welcome back dialog). Production builds leave it out.
 
 ## Stack
 

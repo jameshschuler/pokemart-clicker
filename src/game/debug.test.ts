@@ -54,6 +54,32 @@ describe('debug commands', () => {
     expect(useGame.getState()).toMatchObject({ martsOwned: 6, floorsOpen: 1, eevee: null })
   })
 
+  it('closing Indigo Plateau clears League wins', () => {
+    useGame.setState({ martsOwned: 11, leagueWins: 3 })
+
+    debugCommands.openMarts(10)
+
+    expect(useGame.getState().leagueWins).toBe(0)
+  })
+
+  it.each([
+    [3, 3],
+    [-1, 0],
+    [99, 5],
+  ])('winBattles(%i) sets %i League wins', (count, expected) => {
+    useGame.setState({ martsOwned: 11 })
+
+    debugCommands.winBattles(count)
+
+    expect(useGame.getState().leagueWins).toBe(expected)
+  })
+
+  it('winBattles does nothing before Indigo Plateau opens', () => {
+    debugCommands.winBattles(3)
+
+    expect(useGame.getState().leagueWins).toBe(0)
+  })
+
   it('away pays the time in full and opens the report', () => {
     useGame.setState({ producers: { ...emptyProducers(), helpingHand: 10 } })
 

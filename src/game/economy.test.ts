@@ -9,6 +9,7 @@ import {
   incomePerSecond,
   maxAffordable,
   openRequirements,
+  challengeRequirements,
   producerIncome,
   purchaseQuote,
   secondsUntilAffordable,
@@ -22,7 +23,7 @@ import {
   formatRate,
   formatWholeMoney,
 } from './format'
-import { PLAYABLE_LOCATIONS } from './locations'
+import { LOCATIONS, PLAYABLE_LOCATIONS } from './locations'
 import { PRODUCERS } from './producers'
 import { emptyProducers, initialState } from './store'
 
@@ -138,14 +139,17 @@ describe('franchiseBonus', () => {
       martsOwned: 3,
       registerUpgrades: ['registerUpgrade1' as const],
       achievements: { ...franchise.achievements, customersServed: 2, idleHands: 1 },
+      leagueWins: 2,
     }
 
     expect(franchiseBonus(grown)).toEqual({
       extraLocations: 2,
       achievementTiers: 3,
+      leagueWins: 2,
       fromLocations: 0.1,
       fromAchievements: 0.03,
-      total: 0.13,
+      fromLeague: 0.2,
+      total: expect.closeTo(0.33),
     })
   })
 })
@@ -353,5 +357,40 @@ describe('formatWholeMoney', () => {
     [45_600_000_000, '45,600,000,000'],
   ])('shows %d as %s', (value, expected) => {
     expect(formatWholeMoney(value)).toBe(expected)
+  })
+})
+
+describe('challengeRequirements', () => {
+  const franchise = initialState()
+  const allOpen = LOCATIONS.length
+  /** ₽129B/s: 200 Stadiums at a ₽1 sale with the +50% bonus for ten extra locations. */
+  const league = {
+    ...franchise,
+    martsOwned: allOpen,
+    producers: { ...emptyProducers(), stadium: 200 },
+  }
+
+  it('is undefined before Indigo Plateau opens', () => {
+    expect(challengeRequirements({ ...league, martsOwned: allOpen - 1 }, 1e15)).toBeUndefined()
+  })
+
+  it('is ready for Lorelei with ₽100B/s and ₽20T', () => {
+    expect(challengeRequirements(league, 20e12)).toMatchObject({
+      trainer: { id: 'lorelei' },
+      hasCoins: true,
+      hasIncome: true,
+      ready: true,
+    })
+  })
+
+  it.each([
+    ['coins', league, 20e12 - 1],
+    ['income', { ...league, producers: emptyProducers() }, 1e15],
+  ])('is not ready without enough %s', (_, state, coins) => {
+    expect(challengeRequirements(state, coins)?.ready).toBe(false)
+  })
+
+  it('is undefined after the Champion', () => {
+    expect(challengeRequirements({ ...league, leagueWins: 5 }, 1e15)).toBeUndefined()
   })
 })
