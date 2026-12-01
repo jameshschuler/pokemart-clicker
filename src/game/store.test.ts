@@ -466,3 +466,33 @@ describe('advanceTo', () => {
     expect(useGame.getState()).toMatchObject({ coins: 0, paidUntil: 500 })
   })
 })
+
+describe('renameMart', () => {
+  it('saves a cleaned name', () => {
+    useGame.getState().renameMart('  Cerulean Supply Co.  ')
+
+    expect(useGame.getState().martName).toBe('Cerulean Supply Co.')
+  })
+
+  it('falls back to the default for a blank name', () => {
+    useGame.getState().renameMart('Cerulean Supply Co.')
+
+    useGame.getState().renameMart('   ')
+
+    expect(useGame.getState().martName).toBe('Pallet PokéMart')
+  })
+})
+
+describe('reset', () => {
+  it('wipes progress but keeps the mart name', () => {
+    useGame.setState({ martName: 'Cerulean Supply Co.', coins: 500, martsOwned: 3 })
+
+    useGame.getState().reset()
+
+    expect(useGame.getState()).toMatchObject({
+      martName: 'Cerulean Supply Co.',
+      coins: 0,
+      martsOwned: 1,
+    })
+  })
+})

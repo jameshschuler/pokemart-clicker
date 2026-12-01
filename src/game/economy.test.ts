@@ -307,6 +307,17 @@ describe('format', () => {
   })
 
   it.each([
+    [999_999, '999,999'],
+    [1_234_567, '1.234 million'],
+    [45_600_000_000, '45.600 billion'],
+    [20_626_999_999, '20.626 billion'],
+    [11_500_000_000_000_000, '11.500 quadrillion'],
+    [1e36, '1000.000 decillion'],
+  ])('formatMoney in the long style shows %d as %s', (value, expected) => {
+    expect(formatMoney(value, 'long')).toBe(expected)
+  })
+
+  it.each([
     [0, '0s'],
     [45.9, '45s'],
     [754, '12m 34s'],
@@ -334,6 +345,7 @@ describe('format', () => {
     expect(formatRate(0.1)).toBe('0.1')
     expect(formatRate(34.25)).toBe('34.3')
     expect(formatRate(1_500)).toBe('1,500')
+    expect(formatRate(212_054_000_000, 'long')).toBe('212.054 billion')
   })
 })
 
