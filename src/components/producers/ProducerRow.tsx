@@ -1,5 +1,4 @@
 import { ReadyIn } from '@/components/shared/ReadyIn'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { bulkCost, producerIncome } from '@/game/economy'
 import { formatPrice, formatRate } from '@/game/format'
 import type { Producer } from '@/game/producers'
@@ -31,44 +30,37 @@ export function ProducerRow({ producer }: ProducerRowProps) {
           : 'border-transparent bg-muted/30',
       )}
     >
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <button
-              type="button"
-              data-buy
-              aria-disabled={!affordable}
-              onClick={() => buyProducer(producer.id, 1)}
-              className={cn(
-                'flex min-w-48 flex-1 items-center gap-4 text-left outline-none after:absolute after:inset-0 after:rounded-lg',
-                affordable ? 'cursor-pointer active:after:bg-muted/40' : 'cursor-default',
-              )}
-            />
-          }
+      <button
+        type="button"
+        data-buy
+        aria-disabled={!affordable}
+        onClick={() => buyProducer(producer.id, 1)}
+        className={cn(
+          'flex min-w-48 flex-1 items-center gap-4 text-left outline-none after:absolute after:inset-0 after:rounded-lg',
+          affordable ? 'cursor-pointer active:after:bg-muted/40' : 'cursor-default',
+        )}
+      >
+        <span
+          aria-hidden
+          className={cn(
+            'flex size-12 shrink-0 items-center justify-center rounded-md border transition-colors',
+            affordable ? tint : 'border-border bg-background text-muted-foreground/60',
+          )}
         >
-          <span
-            aria-hidden
-            className={cn(
-              'flex size-12 shrink-0 items-center justify-center rounded-md border transition-colors',
-              affordable ? tint : 'border-border bg-background text-muted-foreground/60',
-            )}
-          >
-            <Icon className="size-6" />
+          <Icon className="size-6" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-base leading-tight font-medium text-pretty">
+            <span className="sr-only">Buy 1 </span>
+            {producer.name}
           </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-base leading-tight font-medium text-pretty">
-              <span className="sr-only">Buy 1 </span>
-              {producer.name}
-            </span>
-            <span className="truncate text-sm text-muted-foreground tabular-nums">
-              <span className={cn('font-mono', affordable && 'text-foreground')}>{price}</span> · ₽
-              {formatRate(eachPerSecond)}/s each
-            </span>
-            <ReadyIn cost={cost} />
+          <span className="truncate text-sm text-muted-foreground tabular-nums">
+            <span className={cn('font-mono', affordable && 'text-foreground')}>{price}</span> · ₽
+            {formatRate(eachPerSecond)}/s each
           </span>
-        </TooltipTrigger>
-        <TooltipContent className="max-w-64">{producer.description}</TooltipContent>
-      </Tooltip>
+          <ReadyIn cost={cost} />
+        </span>
+      </button>
 
       <div className="ml-auto flex shrink-0 items-center gap-4">
         <div
