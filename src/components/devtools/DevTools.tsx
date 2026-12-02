@@ -48,7 +48,7 @@ export function DevTools() {
       >
         <WrenchIcon className="size-5" />
       </DialogTrigger>
-      <DialogContent className="rounded-lg sm:max-w-md">
+      <DialogContent className="rounded-lg p-6 sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Dev tools</DialogTitle>
           <DialogDescription>Playtesting shortcuts. Dev builds only.</DialogDescription>

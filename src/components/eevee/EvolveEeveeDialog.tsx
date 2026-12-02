@@ -22,7 +22,7 @@ export function EvolveEeveeDialog({ open, onOpenChange }: EvolveEeveeDialogProps
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-lg">
+      <DialogContent className="rounded-lg p-6">
         <DialogHeader>
           <DialogTitle>Evolve Eevee?</DialogTitle>
           <DialogDescription>Use a stocked stone. Evolution can’t be undone.</DialogDescription>

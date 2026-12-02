@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest'
 import {
   ACHIEVEMENTS,
   checkAchievements,
-  completedLast,
-  emptyAchievements,
   PRODUCER_GOALS,
   tiersReached,
   TOTAL_ACHIEVEMENT_TIERS,
@@ -30,34 +28,6 @@ describe('achievement data', () => {
 
   it('counts every tier in the total', () => {
     expect(TOTAL_ACHIEVEMENT_TIERS).toBe(108)
-  })
-})
-
-describe('completedLast', () => {
-  const ids = (achievements: typeof ACHIEVEMENTS) =>
-    achievements.map((achievement) => achievement.id)
-
-  it('keeps catalog order when nothing is complete', () => {
-    expect(ids(completedLast(emptyAchievements()))).toEqual(ids(ACHIEVEMENTS))
-  })
-
-  it('moves completed achievements to the end in catalog order', () => {
-    const [first, second, third] = ACHIEVEMENTS
-    const earned = {
-      ...emptyAchievements(),
-      [first.id]: first.tiers.length,
-      [third.id]: third.tiers.length,
-    }
-
-    expect(ids(completedLast(earned)).slice(-2)).toEqual([first.id, third.id])
-    expect(ids(completedLast(earned))[0]).toBe(second.id)
-  })
-
-  it('keeps an achievement with some tiers earned among the unfinished', () => {
-    const [first] = ACHIEVEMENTS
-    const earned = { ...emptyAchievements(), [first.id]: first.tiers.length - 1 }
-
-    expect(ids(completedLast(earned))[0]).toBe(first.id)
   })
 })
 

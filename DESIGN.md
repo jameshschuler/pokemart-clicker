@@ -8,6 +8,27 @@ Personal project; not for distribution.
 
 Pokémon Dollars (₽). Start with ₽0.
 
+## Kanto MVP
+
+A full run from Pallet Town to Kanto Champion that's fun the whole way. Built so far: every Kanto location and item, thirteen producers, register upgrades, the League challenge, achievements, offline earnings and lifetime stats. What's left, in build order:
+
+1. **Producer upgrades** and the pacing retune they need (see "Producer upgrades" below).
+2. **Achievement gaps:**
+   - **Income achievements:** tiers for reaching ₽/s milestones, like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. Goals and names are set after the pacing retune.
+   - **Stocking achievements:** tiers for how many items the franchise has stocked, for example 5, 10, 25 and every Kanto item (44).
+   - Per-location achievements are optional for the MVP.
+3. **Full pacing pass** with the sim, to set the target time for becoming Kanto Champion. It's about 3 hours 20 minutes before producer upgrades.
+4. **UI polish:**
+   - **Achievements as a badge grid** (built), like Cookie Clicker: one large grid with a square per tier, all 108 in catalog order, in a dialog that fits a laptop screen without scrolling. Earned squares show the achievement's icon (a producer's own icon for its tiers) in a color that climbs the Poké Ball ladder by tier: red, blue, amber, green, cyan, pink, then Master Ball purple. Unearned squares show a faint "?". Hovering a square shows its name, description and progress; undiscovered hidden ones stay "???".
+   - **A wider stats dialog** (built), so it doesn't scroll: lifetime stats on the left, franchise progress on the right (locations, producers owned, items stocked, register upgrades, League wins and achievements, each out of its Kanto total). Below them, two small grids in the same square style as the achievements: every register upgrade (bought ones in color, the rest "?", with name, effect, cost and location on hover) and every Kanto item (stocked ones as sprites, the rest "?", with bonus and cost on hover). Producer upgrades join the upgrade grid when they're built.
+   - Rough spots found while playtesting.
+5. **Sounds and animations:**
+   - **Sounds:** a short register sound on each click, throttled or overlapped so fast clicking doesn't stutter, with a mute toggle that's saved.
+   - **Animations:** a small bounce on the register, item sprites popping out on a sale, and a flash when you buy an upgrade or win a League battle. Reduced-motion users get none of them.
+6. **Export and import a save:** copy the save out as text or a file, and load one back in. Import goes through the same checks as loading from storage.
+
+**After the MVP:** location perks, the Poké Ball general upgrades, Rare Candies, minigames, special items, the mart scene, then prestige and Johto. The open look question (retro handheld or clean dashboard) can wait until the MVP plays well.
+
 ## Rework: the PokéMart franchise (draft)
 
 **Naming:** the game says **location**, not town, for each stop on the route. Indigo Plateau isn't a town, and later regions add more places that aren't. Real names keep their own words (Pallet Town, Lavender Town).
@@ -320,15 +341,11 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 
 - **Special items:** off-menu items outside the FRLG Poké Mart lists, such as Slowpoke Tail, Cooked Magikarp and Roasted Pidgey. Slowpoke Tail is real (sold in Azalea Town in Gold/Silver for ₽9,800). The other two are fan jokes, not real items, so they'd need original art. How you get them, what they do and when they appear aren't decided yet.
 - **Fast-clicking achievement:** for serving a lot of customers in a short window, such as 10 seconds. It needs click timestamps tracked over a rolling window. The click count and tier names aren't set yet.
-- **Export and import a save:** copy the save out as text or a file, and load one back in. Import goes through the same checks and clamping as loading from storage.
 - **Export achievement:** a one-time achievement for exporting a save, like Cookie Clicker's backup achievement. Probably hidden.
-- **Stocking achievements:** tiers for how many items the franchise has stocked (for example 5, 10, 25, and every Kanto item). The goals depend on how many items each location ends up adding, so they're set once more locations are built.
 - **Minigames:** games like the ones in the main series, such as Voltorb Flip and the Game Corner slots. They'd use our own rules and art, not copies of the originals. Where they live (Celadon's Game Corner is the obvious fit), what they cost to play and what they pay out aren't decided yet.
-- **Income achievements:** tiers for reaching ₽/s milestones, like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. The goals and names wait until the Kanto income curve is set.
 - **Financial producer:** something like Cookie Clicker's Bank: a bank, shares or a stock listing for the franchise. "Stock" already means stocking items, so a name like Shares, Investment Fund or PokéMart IPO avoids the clash. It should still be something you'd own many of. Where it sits on the ladder isn't decided.
 - **General upgrades:** one-time boosts to all income, like Cookie Clicker's cookie upgrades. Poké Ball kinds could be the theme (Net Ball, Dive Ball, Luxury Ball and so on), each one a small +% to everything. Items already raise the sale value, so these need to feel different, for example by unlocking on lifetime earnings instead of locations.
 - **Rare Candies:** a slow, rare resource, like Cookie Clicker's sugar lumps. One could grow every day of real time, or drop rarely from sales. Spending one levels up a producer, the way a Rare Candy levels up a Pokémon, for a lasting boost. How they're earned, what a level gives and whether they survive prestige aren't decided.
-- **Click sound effects:** a short register sound on each click, with a mute toggle that's saved. Fast clicking needs the sound to overlap or throttle so it doesn't stutter.
 
 ### What's in the code now (steps 1–4)
 
@@ -645,7 +662,7 @@ Each one is playable.
 4. **Staff** — Clerk, Stocker, Driver, Promoter.
 5. **Flash sales** — spawning tag, four outcomes, buff bar.
 6. **Mart scene** — storefront per location, staff and customer Pokémon, shelves filling up. Next up, pulled ahead of 3's remaining work, 4 and 5, because the game feels lifeless without it.
-7. **Polish** — export/import, balance pass. (Offline earnings and stats pulled forward.)
+7. **Polish** — export/import, balance pass, sounds and animations, now part of the Kanto MVP. (Offline earnings and stats pulled forward.)
 8. **Prestige** — Master Ball, badges, region select. (The League challenge that unlocks it is built.)
 9. **Johto** — trade routes.
 10. **Hoenn** — weather.
