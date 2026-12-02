@@ -164,7 +164,7 @@ The **Stock** section under the producers shows items still to stock as a grid o
 | Vending Machine | ₽1,100 | 8 | Pallet |
 | Employee | ₽12,000 | 47 | Viridian |
 
-**Each producer's description ties it to its location's FRLG landmark** where one fits.
+**Each producer's theme ties it to its location's FRLG landmark** where one fits. Producers have no flavor text in the game; the tooltip that showed it was removed because it gave the player nothing to act on.
 
 A producer shows once its location is open. Pallet through Lavender can open for now; the route map shows the rest locked.
 
