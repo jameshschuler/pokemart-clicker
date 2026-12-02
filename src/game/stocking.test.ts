@@ -3,6 +3,7 @@ import { ITEM_CATEGORIES, ITEMS } from './items'
 import { CELADON_FLOORS, LOCATIONS, locationById, newStock, PLAYABLE_LOCATIONS } from './locations'
 import {
   groupByCategory,
+  KANTO_STOCK,
   saleValue,
   STARTING_ITEM,
   stockBonus,
@@ -225,5 +226,14 @@ describe('stockBoard', () => {
     )
 
     expect(board.toStock).toEqual([])
+  })
+})
+
+describe('KANTO_STOCK', () => {
+  it('has every Kanto item except the starting Potion', () => {
+    const ids = KANTO_STOCK.map((offer) => offer.item.id)
+
+    expect(ids).toHaveLength(44)
+    expect(ids).not.toContain(STARTING_ITEM)
   })
 })

@@ -26,14 +26,14 @@ export function ResetSaveDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size="xs" variant="ghost" />}>Reset save</DialogTrigger>
-      <DialogContent className="sm:max-w-sm" showCloseButton={false}>
+      <DialogContent className="p-6 sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Reset your save?</DialogTitle>
           <DialogDescription>
             Your ₽, producers, upgrades, achievements and stats are wiped. This can't be undone.
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter>
+        <DialogFooter className="-mx-6 -mb-6 px-6">
           <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
           <Button variant="destructive" onClick={handleReset}>
             Reset save

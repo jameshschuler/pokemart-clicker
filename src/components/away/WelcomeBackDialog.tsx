@@ -17,7 +17,7 @@ export function WelcomeBackDialog() {
 
   return (
     <Dialog open={report !== undefined} onOpenChange={(open) => !open && dismiss()}>
-      <DialogContent className="sm:max-w-sm" showCloseButton={false}>
+      <DialogContent className="p-6 sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Welcome back</DialogTitle>
         </DialogHeader>
@@ -33,7 +33,7 @@ export function WelcomeBackDialog() {
             </div>
           </dl>
         )}
-        <DialogFooter>
+        <DialogFooter className="-mx-6 -mb-6 px-6">
           <Button onClick={dismiss}>Back to the counter</Button>
         </DialogFooter>
       </DialogContent>

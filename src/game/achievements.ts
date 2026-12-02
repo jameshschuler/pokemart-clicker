@@ -16,6 +16,9 @@ export type AchievementId =
   | 'vaporeon'
   | 'jolteon'
 
+/** Every achievement but the per-producer ones. */
+export type GeneralAchievementId = Exclude<AchievementId, `${ProducerId}Owned`>
+
 export type AchievementCategory =
   'register' | 'earnings' | 'upgrades' | 'producers' | 'league' | 'hidden'
 
@@ -38,6 +41,8 @@ export interface AchievementTier {
 export interface Achievement {
   id: AchievementId
   category: AchievementCategory
+  /** Set on the per-producer achievements. */
+  producer?: ProducerId
   tiers: AchievementTier[]
   progress: (state: GameState) => number
 }
@@ -178,6 +183,7 @@ function producerOwned(producer: Producer): Achievement {
   return {
     id: `${producer.id}Owned`,
     category: 'producers',
+    producer: producer.id,
     tiers: PRODUCER_GOALS.map((goal, index) => ({
       goal,
       name: names[index],
@@ -305,17 +311,6 @@ export function emptyAchievements(): EarnedAchievements {
 
 export function tiersReached(achievement: Achievement, progress: number): number {
   return achievement.tiers.filter((tier) => progress >= tier.goal).length
-}
-
-export function isComplete(achievement: Achievement, earned: EarnedAchievements): boolean {
-  return earned[achievement.id] === achievement.tiers.length
-}
-
-/** Achievements still to finish first, completed ones last, each group in catalog order. */
-export function completedLast(earned: EarnedAchievements): Achievement[] {
-  return ACHIEVEMENTS.toSorted(
-    (left, right) => Number(isComplete(left, earned)) - Number(isComplete(right, earned)),
-  )
 }
 
 /** Earned tiers never go down. Returns `earned` unchanged when nothing new was reached. */

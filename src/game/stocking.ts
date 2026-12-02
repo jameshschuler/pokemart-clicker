@@ -1,5 +1,12 @@
 import { type Item, ITEM_CATEGORIES, type ItemId, ITEMS } from './items'
-import { CELADON_FLOORS, LOCATIONS, type MartLocation, newStock, openStock } from './locations'
+import {
+  CELADON_FLOORS,
+  LOCATIONS,
+  type MartLocation,
+  newStock,
+  openStock,
+  PLAYABLE_LOCATIONS,
+} from './locations'
 
 /** Pallet's Potions: stocked from the start and worth the base ₽1 sale. */
 export const STARTING_ITEM: ItemId = 'potion'
@@ -105,3 +112,6 @@ export function stockBoard(
     stockedCount: stockedOffers.length,
   }
 }
+
+/** Every item Kanto can stock, with all locations and floors open. */
+export const KANTO_STOCK: StockOffer[] = stockOffers(PLAYABLE_LOCATIONS, CELADON_FLOORS.length)

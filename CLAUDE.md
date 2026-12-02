@@ -17,6 +17,7 @@ Cookie Clicker–style idle game: you own the PokéMart in Pallet Town and expan
 - [ ] Iteration 3 — upgrades: register upgrades, lifetime stats and base achievements done; location perks, item doublings, tier synergies to go
 - [x] Franchise rework (see "Rework: the PokéMart franchise" in DESIGN.md): producers, item upgrades, register upgrades and every Kanto location through Indigo Plateau
 - [x] League challenge — Elite Four and Champion after Indigo Plateau, +10% all sales per win
+- [ ] Kanto MVP (see "Kanto MVP" in DESIGN.md): producer upgrades, achievement gaps, pacing pass, UI polish, sounds and animations, save export
 - [ ] Iteration 6 — mart scene, pulled forward
 - [ ] 4 staff · 5 flash sales · 7 polish · 8 prestige · 9 Johto · 10 Hoenn
 
