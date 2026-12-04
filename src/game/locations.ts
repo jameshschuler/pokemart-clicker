@@ -120,8 +120,8 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'cerulean',
     name: 'Cerulean City',
-    openCost: 500_000,
-    requiredIncome: 4_000,
+    openCost: 1.5e6,
+    requiredIncome: 10_000,
     stock: [
       'potion',
       'pokeBall',
@@ -137,15 +137,15 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'vermilion',
     name: 'Vermilion City',
-    openCost: 15e6,
-    requiredIncome: 80_000,
+    openCost: 60e6,
+    requiredIncome: 300_000,
     stock: ['pokeBall', 'antidote', 'paralyzeHeal', 'awakening', 'repel', 'superPotion', 'iceHeal'],
   },
   {
     id: 'lavender',
     name: 'Lavender Town',
-    openCost: 100e6,
-    requiredIncome: 400_000,
+    openCost: 400e6,
+    requiredIncome: 1.5e6,
     stock: [
       'antidote',
       'paralyzeHeal',
@@ -160,8 +160,8 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'celadon',
     name: 'Celadon City',
-    openCost: 300e6,
-    requiredIncome: 1.5e6,
+    openCost: 1.5e9,
+    requiredIncome: 7e6,
     storeName: 'Celadon City Department Store',
     floors: CELADON_FLOORS,
     bonusPerPrice: 1 / 10_000,
@@ -170,22 +170,22 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'fuchsia',
     name: 'Fuchsia City',
-    openCost: 20e9,
-    requiredIncome: 80e6,
+    openCost: 150e9,
+    requiredIncome: 600e6,
     stock: ['superPotion', 'greatBall', 'revive', 'fullHeal', 'maxRepel', 'ultraBall'],
   },
   {
     id: 'saffron',
     name: 'Saffron City',
-    openCost: 200e9,
-    requiredIncome: 600e6,
+    openCost: 1.5e12,
+    requiredIncome: 5e9,
     stock: ['escapeRope', 'greatBall', 'revive', 'fullHeal', 'maxRepel', 'hyperPotion'],
   },
   {
     id: 'cinnabar',
     name: 'Cinnabar Island',
-    openCost: 1e12,
-    requiredIncome: 4e9,
+    openCost: 8e12,
+    requiredIncome: 30e9,
     stock: [
       'escapeRope',
       'greatBall',
@@ -199,8 +199,8 @@ export const LOCATIONS: MartLocation[] = [
   {
     id: 'indigoPlateau',
     name: 'Indigo Plateau',
-    openCost: 7e12,
-    requiredIncome: 30e9,
+    openCost: 50e12,
+    requiredIncome: 200e9,
     stock: ['greatBall', 'revive', 'fullHeal', 'ultraBall', 'maxRepel', 'maxPotion', 'fullRestore'],
   },
 ]

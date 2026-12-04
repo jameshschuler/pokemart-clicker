@@ -136,3 +136,9 @@ export const PRODUCERS: Producer[] = [
 export function nextLockedProducer(martsOwned: number): Producer | undefined {
   return PRODUCERS.find((producer) => !isLocationOpen(producer.location, martsOwned))
 }
+
+const PRODUCER_BY_ID = new Map(PRODUCERS.map((producer) => [producer.id, producer]))
+
+export function producerById(producerId: ProducerId): Producer {
+  return PRODUCER_BY_ID.get(producerId)!
+}

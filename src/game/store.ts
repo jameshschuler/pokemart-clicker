@@ -15,10 +15,12 @@ import { type Eeveelution, type EeveeForm, evolutionFor } from './eevee'
 import type { ItemId } from './items'
 import { isLocationOpen, nextFloor } from './locations'
 import { cleanMartName, DEFAULT_MART_NAME } from './martName'
-import { type ProducerId, PRODUCERS } from './producers'
+import { producerById, type ProducerId, PRODUCERS } from './producers'
+import type { ProducerUpgradeId } from './producerUpgrades'
 import { emptyStats, type LifetimeStats } from './stats'
 import { stockOffers } from './stocking'
-import { availableRegisterUpgrades, type RegisterUpgradeId } from './upgrades'
+import { type UpgradeId, upgradeOffers, withUpgrade } from './upgradeOffers'
+import type { RegisterUpgradeId } from './upgrades'
 
 export interface GameState {
   /** The franchise's name, shown above the balance. Kept when the save is reset. */
@@ -33,6 +35,7 @@ export interface GameState {
   /** League battles won, in order. */
   leagueWins: number
   registerUpgrades: RegisterUpgradeId[]
+  producerUpgrades: ProducerUpgradeId[]
   stats: LifetimeStats
   achievements: EarnedAchievements
   /** Wall-clock ms that sales have been paid up to. */
@@ -51,14 +54,12 @@ interface GameActions {
   evolveEevee: (form: Eeveelution) => void
   challengeTrainer: () => void
   renameMart: (name: string) => void
-  buyRegisterUpgrade: (upgradeId: RegisterUpgradeId) => void
+  buyUpgrade: (upgradeId: UpgradeId) => void
   tick: (seconds: number) => void
   advanceTo: (now: number) => void
   dismissAwayReport: () => void
   reset: () => void
 }
-
-const PRODUCER_BY_ID = new Map(PRODUCERS.map((producer) => [producer.id, producer]))
 
 export function emptyProducers(): Producers {
   return Object.fromEntries(PRODUCERS.map((producer) => [producer.id, 0])) as Producers
@@ -75,6 +76,7 @@ export function initialState(): GameState {
     eevee: null,
     leagueWins: 0,
     registerUpgrades: [],
+    producerUpgrades: [],
     stats: emptyStats(Date.now()),
     achievements: emptyAchievements(),
     paidUntil: Date.now(),
@@ -110,8 +112,8 @@ export const useGame = create<GameState & GameActions>()((set, get) => ({
   buyProducer: (producerId, amount) => {
     const state = get()
     const { coins, producers, martsOwned } = state
-    const producer = PRODUCER_BY_ID.get(producerId)
-    if (!producer || !isLocationOpen(producer.location, martsOwned)) {
+    const producer = producerById(producerId)
+    if (!isLocationOpen(producer.location, martsOwned)) {
       return
     }
 
@@ -195,17 +197,14 @@ export const useGame = create<GameState & GameActions>()((set, get) => ({
 
   renameMart: (name) => set({ martName: cleanMartName(name) }),
 
-  buyRegisterUpgrade: (upgradeId) => {
+  buyUpgrade: (upgradeId) => {
     const state = get()
-    const { coins, registerUpgrades, martsOwned } = state
-    const upgrade = availableRegisterUpgrades(registerUpgrades, martsOwned).find(
-      (offered) => offered.id === upgradeId,
-    )
-    if (!upgrade || upgrade.cost > coins) {
+    const offer = upgradeOffers(state).find((offered) => offered.upgrade.id === upgradeId)
+    if (!offer || offer.upgrade.cost > state.coins) {
       return
     }
 
-    set({ ...spend(state, upgrade.cost), registerUpgrades: [...registerUpgrades, upgradeId] })
+    set({ ...spend(state, offer.upgrade.cost), ...withUpgrade(state, offer) })
   },
 
   tick: (seconds) => {

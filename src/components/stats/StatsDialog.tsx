@@ -33,7 +33,7 @@ export function StatsDialog() {
         </div>
         <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-0.5">
           <section className="flex flex-col gap-2">
-            <h3 className="text-xs font-medium text-muted-foreground">Register upgrades</h3>
+            <h3 className="text-xs font-medium text-muted-foreground">Upgrades</h3>
             <UpgradeGrid />
           </section>
           <section className="flex flex-col gap-2">

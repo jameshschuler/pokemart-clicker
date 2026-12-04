@@ -6,9 +6,10 @@ import type { ItemId } from './items'
 import { CELADON_FLOORS, isLocationOpen, PLAYABLE_LOCATIONS } from './locations'
 import { cleanMartName } from './martName'
 import { PRODUCERS } from './producers'
+import { unlockedProducerUpgrades } from './producerUpgrades'
 import { stockOffers } from './stocking'
 import { type GameState, initialState, useGame } from './store'
-import { type RegisterUpgradeId, unlockedRegisterUpgrades } from './upgrades'
+import { unlockedRegisterUpgrades } from './upgrades'
 
 const SAVE_KEY = 'mart-clicker:save'
 const SAVE_VERSION = 5
@@ -31,6 +32,7 @@ export function saveGame() {
     eevee,
     leagueWins,
     registerUpgrades,
+    producerUpgrades,
     stats,
     achievements,
     paidUntil,
@@ -48,6 +50,7 @@ export function saveGame() {
       eevee,
       leagueWins,
       registerUpgrades,
+      producerUpgrades,
       stats,
       achievements,
       paidUntil,
@@ -86,17 +89,15 @@ function mergeStockedItems(saved: unknown, martsOwned: number, floorsOpen: numbe
   return [...new Set(saved)].filter((itemId): itemId is ItemId => stockable.has(itemId))
 }
 
-/** Keeps register upgrades the loaded franchise could have bought, once each. */
-function mergeRegisterUpgrades(saved: unknown, martsOwned: number): RegisterUpgradeId[] {
+/** Keeps saved upgrade ids that are in `unlocked`, once each, in unlocked order. */
+function keepUnlocked<Id>(saved: unknown, unlocked: { id: Id }[]): Id[] {
   if (!Array.isArray(saved)) {
     return []
   }
 
   const savedIds = new Set(saved)
 
-  return unlockedRegisterUpgrades(martsOwned)
-    .filter((upgrade) => savedIds.has(upgrade.id))
-    .map((upgrade) => upgrade.id)
+  return unlocked.filter((upgrade) => savedIds.has(upgrade.id)).map((upgrade) => upgrade.id)
 }
 
 /** Keeps earned tiers for achievements that still exist; new ones start unearned. */
@@ -128,6 +129,7 @@ export function loadGame() {
     const celadonOpen = isLocationOpen('celadon', martsOwned)
     const maxFloors = celadonOpen ? CELADON_FLOORS.length : 1
     const floorsOpen = Math.floor(clamp(file.state.floorsOpen, 1, maxFloors, 1))
+    const producers = mergeProducers(file.state.producers)
     const maxWins = leagueStarted(martsOwned) ? LEAGUE.length : 0
     const now = Date.now()
     const savedAt = clamp(file.savedAt, 0, now, now)
@@ -141,9 +143,16 @@ export function loadGame() {
       floorsOpen,
       eevee: celadonOpen && isEeveeForm(file.state.eevee) ? file.state.eevee : null,
       leagueWins: Math.floor(clamp(file.state.leagueWins, 0, maxWins, 0)),
-      producers: mergeProducers(file.state.producers),
+      producers,
       stockedItems: mergeStockedItems(file.state.stockedItems, martsOwned, floorsOpen),
-      registerUpgrades: mergeRegisterUpgrades(file.state.registerUpgrades, martsOwned),
+      registerUpgrades: keepUnlocked(
+        file.state.registerUpgrades,
+        unlockedRegisterUpgrades(martsOwned),
+      ),
+      producerUpgrades: keepUnlocked(
+        file.state.producerUpgrades,
+        unlockedProducerUpgrades(producers),
+      ),
       stats: { ...base.stats, ...file.state.stats },
       achievements: mergeAchievements(file.state.achievements),
       paidUntil: clamp(file.state.paidUntil, 0, now, savedAt),

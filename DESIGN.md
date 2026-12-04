@@ -12,15 +12,15 @@ Pokémon Dollars (₽). Start with ₽0.
 
 A full run from Pallet Town to Kanto Champion that's fun the whole way. Built so far: every Kanto location and item, thirteen producers, register upgrades, the League challenge, achievements, offline earnings and lifetime stats. What's left, in build order:
 
-1. **Producer upgrades** and the pacing retune they need (see "Producer upgrades" below).
+1. **Producer upgrades** and the pacing retune they need (built, see "Producer upgrades" below).
 2. **Achievement gaps:**
    - **Income achievements:** tiers for reaching ₽/s milestones, like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. Goals and names are set after the pacing retune.
    - **Stocking achievements:** tiers for how many items the franchise has stocked, for example 5, 10, 25 and every Kanto item (44).
    - Per-location achievements are optional for the MVP.
-3. **Full pacing pass** with the sim, to set the target time for becoming Kanto Champion. It's about 3 hours 20 minutes before producer upgrades.
+3. **Full pacing pass** with the sim, to set the target time for becoming Kanto Champion. It's about 3 hours 30 minutes with producer upgrades. Item costs weren't retuned for them yet, so items after Pewter are cheaper than they were next to income.
 4. **UI polish:**
    - **Achievements as a badge grid** (built), like Cookie Clicker: one large grid with a square per tier, all 108 in catalog order, in a dialog that fits a laptop screen without scrolling. Earned squares show the achievement's icon (a producer's own icon for its tiers) in a color that climbs the Poké Ball ladder by tier: red, blue, amber, green, cyan, pink, then Master Ball purple. Unearned squares show a faint "?". Hovering a square shows its name, description and progress; undiscovered hidden ones stay "???".
-   - **A wider stats dialog** (built), so it doesn't scroll: lifetime stats on the left, franchise progress on the right (locations, producers owned, items stocked, register upgrades, League wins and achievements, each out of its Kanto total). Below them, two small grids in the same square style as the achievements: every register upgrade (bought ones in color, the rest "?", with name, effect, cost and location on hover) and every Kanto item (stocked ones as sprites, the rest "?", with bonus and cost on hover). Producer upgrades join the upgrade grid when they're built.
+   - **A wider stats dialog** (built), so it doesn't scroll: lifetime stats on the left, franchise progress on the right (locations, producers owned, items stocked, upgrades, League wins and achievements, each out of its Kanto total). Below them, two small grids in the same square style as the achievements: every upgrade (bought ones in color, the rest "?", with name, effect, cost and what unlocks it on hover) and every Kanto item (stocked ones as sprites, the rest "?", with bonus and cost on hover). Producer upgrades show their producer's icon.
    - Rough spots found while playtesting.
 5. **Sounds and animations:**
    - **Sounds:** a short register sound on each click, throttled or overlapped so fast clicking doesn't stutter, with a mute toggle that's saved.
@@ -110,17 +110,18 @@ Opening a location unlocks its items to stock, may unlock the next producer, and
 
 Costs aim for a payback of a few minutes for someone clicking about 3 times a second at the income they'd have when the location opens, and get tuned with the pacing sim.
 
-### Producer upgrades (designed, not built)
+### Producer upgrades (built)
 
 One-time purchases that make a single producer better, like Cookie Clicker's upgrades that double grandmas or farms. They give the mid and late game more choices than the next producer or location.
 
 - **Four per producer,** unlocked at 1, 10, 25 and 50 owned: 52 in all. In a normal Kanto run the sim ends with about 60 of each early producer and 20–25 of each late one, so every producer gets its first upgrade and the late ones reach two or three. Later regions can add tiers at 100, 150 and up.
 - **Each one doubles that producer's sales.** Four make it ×16. This is the biggest change to income since the franchise rework: every location and League requirement would be met far sooner, so building it includes retuning those costs with the pacing sim.
-- **Cost** is a multiple of the producer's base cost that rises with each tier. The multiples come from the sim, aiming for a payback of a few minutes when each unlocks.
+- **Cost** is a multiple of the producer's base cost: ×10, ×100, ×2,500 and ×150,000 by tier. The sim buys most of them with a payback of 1 to 8 minutes. The fourth tier of the late producers pays back far slower, which is fine, since those aren't reached in Kanto.
 - **Names are numbered for now** ("Employee Upgrade 1" to "4"), like the register upgrades. Real names come later in one batch.
 - **One Upgrades card.** The Register upgrades card becomes Upgrades and lists every unlocked upgrade you don't own yet, register and producer alike, cheapest first.
 - **Saves** gain the list of producer upgrades bought. Loading keeps only ones that exist and are unlocked.
 - Location perks and the Poké Ball general upgrades can reuse the same system later.
+- **The retune.** Without other changes, producer upgrades cut a run to Kanto Champion from about 201 minutes to 135. So every location from Cerulean on and every League battle got higher costs and income requirements, found with the sim to keep each location opening near its old time. Register upgrades rose with their locations so none costs less than opening its location. Champion now comes at about 208 minutes. The sim timings quoted in the location steps below are from before this retune.
 
 ### Build order
 
@@ -203,10 +204,10 @@ Same pattern again. The sim (3 clicks a second) opens Cerulean at about 23 minut
 
 | | |
 |---|---|
-| Open cost | ₽500,000 |
-| Needs | ₽4,000/s of income |
+| Open cost | ₽1.5M |
+| Needs | ₽10,000/s of income |
 | New item | Super Potion (FRLG ₽700, +70%), ₽700,000 to stock |
-| Register upgrade | Register Upgrade 6, ₽600,000 |
+| Register upgrade | Register Upgrade 6, ₽2M |
 | Producer 6 | Medicine Lab: ₽1,400,000, 1,400 sales/s, Cookie Clicker's sixth-step shape |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -219,10 +220,10 @@ Same pattern again. The sim (3 clicks a second) opens Vermilion at about 36 minu
 
 | | |
 |---|---|
-| Open cost | ₽15M |
-| Needs | ₽80,000/s of income |
+| Open cost | ₽60M |
+| Needs | ₽300,000/s of income |
 | New item | Ice Heal (FRLG ₽250, +25%), ₽5M to stock |
-| Register upgrade | Register Upgrade 7, ₽15M |
+| Register upgrade | Register Upgrade 7, ₽60M |
 | Producer 7 | Trader: ₽20M, 7,800 sales/s, Cookie Clicker's seventh-step shape. A business partner, not staff, so the Employee stays the only person you hire. It's the last transport producer. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -235,10 +236,10 @@ Same pattern again. The sim (3 clicks a second) opens Lavender at about 50 minut
 
 | | |
 |---|---|
-| Open cost | ₽100M |
-| Needs | ₽400,000/s of income |
+| Open cost | ₽400M |
+| Needs | ₽1.5M/s of income |
 | New items | Super Repel (FRLG ₽500, +50%), ₽50M to stock; Great Ball (FRLG ₽600, +60%), ₽70M to stock |
-| Register upgrades | Register Upgrades 8 (₽100M) and 9 (₽150M) |
+| Register upgrades | Register Upgrades 8 (₽400M) and 9 (₽600M) |
 | Producer 8 | Factory: ₽330M, 44,000 sales/s, Cookie Clicker's eighth-step shape. It sits on Route 8 outside Lavender. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -251,9 +252,9 @@ Celadon is the flagship: the **Celadon City Department Store**, with floors you 
 
 | | |
 |---|---|
-| Open cost | ₽300M |
-| Needs | ₽1.5M/s of income |
-| Register upgrades | Register Upgrades 10 (₽400M) and 11 (₽600M) |
+| Open cost | ₽1.5B |
+| Needs | ₽7M/s of income |
+| Register upgrades | Register Upgrades 10 (₽2B) and 11 (₽3B) |
 | Producer 9 | TM Plant: ₽1.5B, 200,000 sales/s. Cheaper than Cookie Clicker's ninth step (₽5.1B), so it isn't bought half an hour after Celadon opens. |
 
 **Floors.** Opening Celadon opens 2F. The rest are bought in order, each a small purchase with its own items to stock. Celadon's items to stock are grouped under floor headings, with the next floor as a dashed row at the bottom.
@@ -279,10 +280,10 @@ Back to the usual pattern after Celadon. The sim (3 clicks a second) opens Fuchs
 
 | | |
 |---|---|
-| Open cost | ₽20B |
-| Needs | ₽80M/s of income |
+| Open cost | ₽150B |
+| Needs | ₽600M/s of income |
 | New items | Full Heal (FRLG ₽600, +60%), ₽3B; Max Repel (₽700, +70%), ₽4B; Ultra Ball (₽1,200, +120%), ₽8B. The normal bonus rate again, since there are only three. |
-| Register upgrade | Register Upgrade 12, ₽25B |
+| Register upgrade | Register Upgrade 12, ₽200B |
 | Producer 10 | Berry Farm: ₽20B, 1.6M sales/s, Cookie Clicker's tenth-step sales (its ₽75B cost scaled down like the TM Plant's). Gen 3 marts don't sell Berries, so it's a new product line grown in the fields outside the Safari Zone. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -295,10 +296,10 @@ Saffron is Silph Co.'s home. The sim (3 clicks a second) opens Saffron at about 
 
 | | |
 |---|---|
-| Open cost | ₽200B |
-| Needs | ₽600M/s of income |
+| Open cost | ₽1.5T |
+| Needs | ₽5B/s of income |
 | New item | Hyper Potion (FRLG ₽1,200, +120%), ₽60B to stock |
-| Register upgrades | Register Upgrades 13 (₽200B), 14 (₽300B) and 15 (₽450B) |
+| Register upgrades | Register Upgrades 13 (₽1.5T), 14 (₽2.5T) and 15 (₽3.5T) |
 | Producer 11 | Regional Office: ₽150B, 10M sales/s, Cookie Clicker's eleventh-step sales (its ₽1T cost scaled down like the last two). Silph Co.'s headquarters is an office tower, and a growing chain opens an office for each district of marts. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -311,10 +312,10 @@ Cinnabar is home to the Pokémon Lab. Its mart adds no new items, and its locati
 
 | | |
 |---|---|
-| Open cost | ₽1T |
-| Needs | ₽4B/s of income |
+| Open cost | ₽8T |
+| Needs | ₽30B/s of income |
 | New items | None |
-| Register upgrade | Register Upgrade 16, ₽1.5T |
+| Register upgrade | Register Upgrade 16, ₽10T |
 | Producer 12 | Research Lab: ₽1.3T, 65M sales/s, Cookie Clicker's twelfth-step sales (its ₽14T cost scaled down). It was first planned for Saffron and moved here, since the Pokémon Lab is where research happens in Kanto. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -327,10 +328,10 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 
 | | |
 |---|---|
-| Open cost | ₽7T |
-| Needs | ₽30B/s of income |
+| Open cost | ₽50T |
+| Needs | ₽200B/s of income |
 | New items | Max Potion (FRLG ₽2,500, +250%), ₽3T; Full Restore (₽3,000, +300%), ₽4T. Together they take a sale from about ₽18 to ₽23. |
-| Register upgrade | Register Upgrade 17, ₽10T |
+| Register upgrade | Register Upgrade 17, ₽70T |
 | Producer 13 | Stadium: ₽10T, 430M sales/s, Cookie Clicker's thirteenth-step sales (its ₽170T cost scaled down). Stadiums sell food, drinks and League gear to the crowds at the biggest battles. |
 
 | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
@@ -349,7 +350,7 @@ The last stop in Kanto, at the Pokémon League. The sim (3 clicks a second) open
 
 ### What's in the code now (steps 1–4)
 
-The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Plant, Berry Farm, Regional Office, Research Lab, Stadium), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register upgrades, the League challenge, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
+The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, Employee, Delivery Truck, Medicine Lab, Trader, Factory, TM Plant, Berry Farm, Regional Office, Research Lab, Stadium), opening every Kanto location from Viridian to Indigo Plateau (Celadon with its floors), stocking their items, register and producer upgrades, the League challenge, achievements, offline earnings and lifetime stats. Saves are version 5; renaming the producers reset older saves.
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
 - The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open. The League card takes its place.
@@ -371,6 +372,7 @@ The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, 
   | Research Lab | First Prototype | Lab Notebook | Peer Review | Helix Fossil | Dome Fossil | Old Amber | Mansion Journals |
   | Stadium | Opening Match | Packed Stands | Eight Badges | Victory Road | Standing Room Only | Elite Four | Hall of Fame |
 - Register upgrades: numbered (Register Upgrade 1–17) for now, ×2 click sale and +5% of income per click each (clicking only), every one from an open location on offer at once (1 in Pallet; 2 and 3 in Viridian). A click is the sale value × franchise bonus × 2 per upgrade + (1% + 5% per upgrade) of income. Saves keep only upgrades from open locations.
+- Producer upgrades: four per producer (52), numbered, each ×2 that producer's sales, unlocked at 1, 10, 25 and 50 owned. They share the Upgrades card with register upgrades, cheapest first. Saves keep only ones whose producer is owned enough.
 - Every Kanto location can open (`PLAYABLE_LOCATIONS`).
 - Removed: per-mart producers, buying items as producers, order milestones, Premier Customer, the order, Stocked and Chain achievements.
 
@@ -583,13 +585,13 @@ Beating the region's **Pokémon League** unlocks **Expand to next region**: rese
 
   | Battle | Needs | Costs | League tier |
   |---|---|---|---|
-  | Lorelei (Ice) | ₽100B/s | ₽20T | Ice Breaker |
-  | Bruno (Fighting) | ₽200B/s | ₽50T | Fighting Spirit |
-  | Agatha (Ghost) | ₽300B/s | ₽100T | Ghost Story |
-  | Lance (Dragon) | ₽400B/s | ₽200T | Dragon Tamer |
-  | Champion (your rival) | ₽500B/s | ₽400T | Kanto Champion |
+  | Lorelei (Ice) | ₽600B/s | ₽150T | Ice Breaker |
+  | Bruno (Fighting) | ₽800B/s | ₽200T | Fighting Spirit |
+  | Agatha (Ghost) | ₽2T/s | ₽600T | Ghost Story |
+  | Lance (Dragon) | ₽2.5T/s | ₽1.5 quadrillion | Dragon Tamer |
+  | Champion (your rival) | ₽3T/s | ₽2.5 quadrillion | Kanto Champion |
 
-  The sim (3 clicks a second) opens Indigo Plateau at about 164 minutes and wins at about 170, 176, 183, 191 and 201. Kanto ends about 37 minutes after its last location opens.
+  With producer upgrades, the sim (3 clicks a second) opens Indigo Plateau at about 169 minutes and wins at about 175, 184, 190, 196 and 208. Kanto ends about 39 minutes after its last location opens.
 - Beating the Champion unlocks expanding to the next region. Later regions get their own League the same way.
 
 - **Johto** — trade routes between marts (Magnet Train links Goldenrod ↔ Saffron).
