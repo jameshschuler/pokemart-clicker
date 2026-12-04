@@ -9,6 +9,7 @@ export function FranchiseProgress() {
       producers: game.producers,
       stockedItems: game.stockedItems,
       registerUpgrades: game.registerUpgrades,
+      producerUpgrades: game.producerUpgrades,
       leagueWins: game.leagueWins,
       achievements: game.achievements,
     })),

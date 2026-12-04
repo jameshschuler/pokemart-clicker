@@ -138,6 +138,33 @@ describe('loadGame repairs bad values', () => {
     expect(useGame.getState().registerUpgrades).toEqual(expected)
   })
 
+  it.each([
+    [
+      'upgrades whose producer is not owned enough',
+      ['employeeUpgrade1', 'employeeUpgrade2'],
+      ['employeeUpgrade1'],
+    ],
+    ['upgrades that do not exist', ['employeeUpgrade1', 'employeeUpgrade9'], ['employeeUpgrade1']],
+    ['the same upgrade twice', ['employeeUpgrade1', 'employeeUpgrade1'], ['employeeUpgrade1']],
+    ['a list that is not a list', 'employeeUpgrade1', []],
+  ])('drops %s from producer upgrades', (_, producerUpgrades, expected) => {
+    const producers = { ...emptyProducers(), employee: 5 }
+    storeSave({ ...initialState(), martsOwned: 2, producers, producerUpgrades })
+
+    loadGame()
+
+    expect(useGame.getState().producerUpgrades).toEqual(expected)
+  })
+
+  it('starts with no producer upgrades for a save from before them', () => {
+    const { producerUpgrades: _, ...older } = initialState()
+    storeSave(older)
+
+    loadGame()
+
+    expect(useGame.getState().producerUpgrades).toEqual([])
+  })
+
   it('starts with nothing stocked for a save from before stocking', () => {
     const { stockedItems: _, ...older } = initialState()
     storeSave(older)

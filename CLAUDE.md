@@ -17,7 +17,7 @@ Cookie Clicker–style idle game: you own the PokéMart in Pallet Town and expan
 - [ ] Iteration 3 — upgrades: register upgrades, lifetime stats and base achievements done; location perks, item doublings, tier synergies to go
 - [x] Franchise rework (see "Rework: the PokéMart franchise" in DESIGN.md): producers, item upgrades, register upgrades and every Kanto location through Indigo Plateau
 - [x] League challenge — Elite Four and Champion after Indigo Plateau, +10% all sales per win
-- [ ] Kanto MVP (see "Kanto MVP" in DESIGN.md): producer upgrades, achievement gaps, pacing pass, UI polish, sounds and animations, save export
+- [ ] Kanto MVP (see "Kanto MVP" in DESIGN.md): producer upgrades done; achievement gaps, pacing pass, UI polish, sounds and animations, save export
 - [ ] Iteration 6 — mart scene, pulled forward
 - [ ] 4 staff · 5 flash sales · 7 polish · 8 prestige · 9 Johto · 10 Hoenn
 
@@ -38,7 +38,7 @@ TODO later: cache chain sales and the chain multiplier until marts, marts owned 
 ## Code layout
 
 - `src/game/` — game logic, no React except `useGameLoop.ts`
-  - `items.ts` item catalog and FRLG prices · `producers.ts` producers · `stocking.ts` item upgrades and sale value · `locations.ts` Kanto route, stock and open costs · `upgrades.ts` register upgrades · `stats.ts` lifetime stats · `achievements.ts` achievements · `economy.ts` pure math (costs, sales/s, click value) · `format.ts` number formatting
+  - `items.ts` item catalog and FRLG prices · `producers.ts` producers · `stocking.ts` item upgrades and sale value · `locations.ts` Kanto route, stock and open costs · `upgrades.ts` register upgrades · `producerUpgrades.ts` producer upgrades · `upgradeOffers.ts` both kinds together, for the Upgrades card · `stats.ts` lifetime stats · `achievements.ts` achievements · `economy.ts` pure math (costs, sales/s, click value) · `format.ts` number formatting
   - `store.ts` zustand store (state + actions) · `save.ts` localStorage save/load/autosave · `useGameLoop.ts` rAF loop
 - `src/components/` — UI, organized by feature folder; `components/ui/` are shadcn primitives (base-nova style, Base UI)
 - `src/hooks/` — React hooks other than the game loop

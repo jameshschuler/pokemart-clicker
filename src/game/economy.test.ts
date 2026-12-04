@@ -83,11 +83,19 @@ describe('purchaseQuote', () => {
 
 describe('salesPerSecond', () => {
   it('adds up every producer', () => {
-    expect(salesPerSecond({ ...emptyProducers(), helpingHand: 3 })).toBeCloseTo(0.3)
+    expect(salesPerSecond({ ...emptyProducers(), helpingHand: 3 }, [])).toBeCloseTo(0.3)
   })
 
   it('is zero with no producers', () => {
-    expect(salesPerSecond(emptyProducers())).toBe(0)
+    expect(salesPerSecond(emptyProducers(), [])).toBe(0)
+  })
+
+  it('doubles a producer for each of its upgrades', () => {
+    const producers = { ...emptyProducers(), helpingHand: 3, deliveryBike: 1 }
+
+    expect(salesPerSecond(producers, ['helpingHandUpgrade1', 'helpingHandUpgrade2'])).toBeCloseTo(
+      0.3 * 4 + 1,
+    )
   })
 })
 
@@ -100,6 +108,12 @@ describe('producerIncome', () => {
 
   it('includes the franchise bonus', () => {
     expect(producerIncome({ ...franchise, martsOwned: 3 }, HELPING_HAND)).toBeCloseTo(0.11)
+  })
+
+  it('includes its producer upgrades', () => {
+    const upgraded = { ...franchise, producerUpgrades: ['helpingHandUpgrade1' as const] }
+
+    expect(producerIncome(upgraded, HELPING_HAND)).toBeCloseTo(0.2)
   })
 })
 
@@ -357,19 +371,19 @@ describe('formatWholeMoney', () => {
 describe('challengeRequirements', () => {
   const franchise = initialState()
   const allOpen = LOCATIONS.length
-  /** ₽129B/s: 200 Stadiums at a ₽1 sale with the +50% bonus for ten extra locations. */
+  /** ₽645B/s: 1,000 Stadiums at a ₽1 sale with the +50% bonus for ten extra locations. */
   const league = {
     ...franchise,
     martsOwned: allOpen,
-    producers: { ...emptyProducers(), stadium: 200 },
+    producers: { ...emptyProducers(), stadium: 1_000 },
   }
 
   it('is undefined before Indigo Plateau opens', () => {
     expect(challengeRequirements({ ...league, martsOwned: allOpen - 1 }, 1e15)).toBeUndefined()
   })
 
-  it('is ready for Lorelei with ₽100B/s and ₽20T', () => {
-    expect(challengeRequirements(league, 20e12)).toMatchObject({
+  it('is ready for Lorelei with ₽600B/s and ₽150T', () => {
+    expect(challengeRequirements(league, 150e12)).toMatchObject({
       trainer: { id: 'lorelei' },
       hasCoins: true,
       hasIncome: true,
@@ -378,8 +392,8 @@ describe('challengeRequirements', () => {
   })
 
   it.each([
-    ['coins', league, 20e12 - 1],
-    ['income', { ...league, producers: emptyProducers() }, 1e15],
+    ['coins', league, 150e12 - 1],
+    ['income', { ...league, producers: emptyProducers() }, 1e16],
   ])('is not ready without enough %s', (_, state, coins) => {
     expect(challengeRequirements(state, coins)?.ready).toBe(false)
   })

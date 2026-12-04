@@ -4,11 +4,17 @@ import { LEAGUE } from './league'
 import { PLAYABLE_LOCATIONS } from './locations'
 import { KANTO_STOCK } from './stocking'
 import type { GameState } from './store'
-import { REGISTER_UPGRADES } from './upgrades'
+import { ALL_UPGRADES, upgradesOwned } from './upgradeOffers'
 
 export type FranchiseState = Pick<
   GameState,
-  'martsOwned' | 'producers' | 'stockedItems' | 'registerUpgrades' | 'leagueWins' | 'achievements'
+  | 'martsOwned'
+  | 'producers'
+  | 'stockedItems'
+  | 'registerUpgrades'
+  | 'producerUpgrades'
+  | 'leagueWins'
+  | 'achievements'
 >
 
 export interface ProgressStat {
@@ -26,11 +32,7 @@ export function franchiseProgress(state: FranchiseState): ProgressStat[] {
     { label: 'Locations open', value: state.martsOwned, total: PLAYABLE_LOCATIONS },
     { label: 'Producers owned', value: producersOwned },
     { label: 'Items stocked', value: state.stockedItems.length, total: KANTO_STOCK.length },
-    {
-      label: 'Register upgrades',
-      value: state.registerUpgrades.length,
-      total: REGISTER_UPGRADES.length,
-    },
+    { label: 'Upgrades', value: upgradesOwned(state), total: ALL_UPGRADES.length },
     { label: 'League battles won', value: state.leagueWins, total: LEAGUE.length },
     {
       label: 'Achievements',

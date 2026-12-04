@@ -1,11 +1,11 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
+import { Upgrades } from '@/components/upgrades/Upgrades'
 import { clickValue } from '@/game/economy'
 import { formatMoney } from '@/game/format'
 import { useGame } from '@/game/store'
 import { Balance } from './Balance'
 import { FranchiseBonus } from './FranchiseBonus'
-import { RegisterUpgrades } from './RegisterUpgrades'
 
 interface Popup {
   id: number
@@ -61,7 +61,7 @@ export function Counter() {
         ))}
       </Button>
 
-      <RegisterUpgrades />
+      <Upgrades />
 
       <FranchiseBonus />
     </section>

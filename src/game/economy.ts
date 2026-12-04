@@ -3,6 +3,7 @@ import type { ItemId } from './items'
 import { type LeagueTrainer, nextTrainer } from './league'
 import { type MartLocation, nextLocation } from './locations'
 import { type Producer, type ProducerId, PRODUCERS } from './producers'
+import { producerMultiplier, producerMultipliers, type ProducerUpgradeId } from './producerUpgrades'
 import { saleValue } from './stocking'
 import type { RegisterUpgradeId } from './upgrades'
 
@@ -31,6 +32,7 @@ export interface Franchise {
   stockedItems: ItemId[]
   martsOwned: number
   registerUpgrades: RegisterUpgradeId[]
+  producerUpgrades: ProducerUpgradeId[]
   achievements: EarnedAchievements
   /** League battles won, in order. */
   leagueWins: number
@@ -120,26 +122,41 @@ export function franchiseMultiplier(franchise: Franchise): number {
   return 1 + franchiseBonus(franchise).total
 }
 
-/** Sales per second from every producer, before the franchise bonus. */
-export function salesPerSecond(producers: Producers): number {
+/** Sales per second from every producer, with producer upgrades but before the franchise bonus. */
+export function salesPerSecond(
+  producers: Producers,
+  producerUpgrades: ProducerUpgradeId[],
+): number {
+  const multipliers = producerMultipliers(producerUpgrades)
+
   return PRODUCERS.reduce(
-    (sum, producer) => sum + producer.salesPerSecond * producers[producer.id],
+    (sum, producer) =>
+      sum + producer.salesPerSecond * multipliers[producer.id] * producers[producer.id],
     0,
   )
 }
 
-/** ₽ per second one of a producer earns, franchise bonus included. */
+/** ₽ per second one of a producer earns, its upgrades and the franchise bonus included. */
 export function producerIncome(franchise: Franchise, producer: Producer): number {
+  const multiplier = producerMultiplier(franchise.producerUpgrades, producer.id)
+
   return (
-    producer.salesPerSecond * saleValue(franchise.stockedItems) * franchiseMultiplier(franchise)
+    producer.salesPerSecond *
+    multiplier *
+    saleValue(franchise.stockedItems) *
+    franchiseMultiplier(franchise)
   )
 }
 
 /** ₽ per second for the whole franchise. */
 export function incomePerSecond(franchise: Franchise): number {
-  const { producers, stockedItems } = franchise
+  const { producers, producerUpgrades, stockedItems } = franchise
 
-  return salesPerSecond(producers) * saleValue(stockedItems) * franchiseMultiplier(franchise)
+  return (
+    salesPerSecond(producers, producerUpgrades) *
+    saleValue(stockedItems) *
+    franchiseMultiplier(franchise)
+  )
 }
 
 /** Share of income per second each click adds: 1% from the queue plus 5% per register upgrade. */

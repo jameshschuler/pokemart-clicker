@@ -8,7 +8,7 @@ describe('franchiseProgress', () => {
       { label: 'Locations open', value: 1, total: 11 },
       { label: 'Producers owned', value: 0 },
       { label: 'Items stocked', value: 0, total: 44 },
-      { label: 'Register upgrades', value: 0, total: 17 },
+      { label: 'Upgrades', value: 0, total: 69 },
       { label: 'League battles won', value: 0, total: 5 },
       { label: 'Achievements', value: 0, total: 108 },
     ])
@@ -25,5 +25,16 @@ describe('franchiseProgress', () => {
     )
 
     expect(values).toMatchObject({ 'Producers owned': 15, 'Items stocked': 2 })
+  })
+
+  it('counts register and producer upgrades together', () => {
+    const state = {
+      ...initialState(),
+      registerUpgrades: ['registerUpgrade1' as const],
+      producerUpgrades: ['helpingHandUpgrade1' as const, 'employeeUpgrade1' as const],
+    }
+    const upgrades = franchiseProgress(state).find((stat) => stat.label === 'Upgrades')
+
+    expect(upgrades?.value).toBe(3)
   })
 })

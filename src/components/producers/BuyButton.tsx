@@ -2,7 +2,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { ReadyIn } from '@/components/shared/ReadyIn'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { purchaseQuote, salesPerSecond, type BuyAmount } from '@/game/economy'
+import { purchaseQuote, type BuyAmount } from '@/game/economy'
 import { formatPrice } from '@/game/format'
 import type { Producer } from '@/game/producers'
 import { useGame } from '@/game/store'
@@ -22,7 +22,7 @@ export function BuyButton({ producer, owned, amount }: BuyButtonProps) {
       return {
         ...quote,
         affordable: quote.cost <= state.coins,
-        hasIncome: salesPerSecond(state.producers) > 0,
+        hasIncome: Object.values(state.producers).some((owned) => owned > 0),
       }
     }),
   )
