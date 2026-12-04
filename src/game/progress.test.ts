@@ -10,7 +10,7 @@ describe('franchiseProgress', () => {
       { label: 'Items stocked', value: 0, total: 44 },
       { label: 'Upgrades', value: 0, total: 69 },
       { label: 'League battles won', value: 0, total: 5 },
-      { label: 'Achievements', value: 0, total: 108 },
+      { label: 'Achievements', value: 0, total: 122 },
     ])
   })
 

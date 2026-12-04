@@ -13,13 +13,14 @@ Pokémon Dollars (₽). Start with ₽0.
 A full run from Pallet Town to Kanto Champion that's fun the whole way. Built so far: every Kanto location and item, thirteen producers, register upgrades, the League challenge, achievements, offline earnings and lifetime stats. What's left, in build order:
 
 1. **Producer upgrades** and the pacing retune they need (built, see "Producer upgrades" below).
-2. **Achievement gaps:**
-   - **Income achievements:** tiers for reaching ₽/s milestones, like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. Goals and names are set after the pacing retune.
-   - **Stocking achievements:** tiers for how many items the franchise has stocked, for example 5, 10, 25 and every Kanto item (44).
-   - Per-location achievements are optional for the MVP.
+2. **Achievement gaps** (built):
+   - **Income:** reach ₽10, ₽1,000, ₽100,000, ₽10 million, ₽1 billion, ₽100 billion and ₽1 trillion a second (Steady Trickle, Brisk Business, Cash Flow, Pay Day, Amulet Coin, Happy Hour, Richest in Kanto), like Cookie Clicker's cookies-per-second achievements. Once earned, a tier stays earned, even when income resets after prestige. With the current pacing, the last one comes during the League.
+   - **Stocking:** stock 5, 10, 25 and every Kanto item, 44 (Shelf Life, Well Stocked, Department Store, Gotta Stock 'Em All).
+   - **Upgrades bought:** 10, 25 and 50 upgrades of either kind (Tune-Up, Overhaul, State of the Art), so producer upgrades count toward an achievement too.
+   - Per-location achievements are optional for the MVP and weren't built.
 3. **Full pacing pass** with the sim, to set the target time for becoming Kanto Champion. It's about 3 hours 30 minutes with producer upgrades. Item costs weren't retuned for them yet, so items after Pewter are cheaper than they were next to income.
 4. **UI polish:**
-   - **Achievements as a badge grid** (built), like Cookie Clicker: one large grid with a square per tier, all 108 in catalog order, in a dialog that fits a laptop screen without scrolling. Earned squares show the achievement's icon (a producer's own icon for its tiers) in a color that climbs the Poké Ball ladder by tier: red, blue, amber, green, cyan, pink, then Master Ball purple. Unearned squares show a faint "?". Hovering a square shows its name, description and progress; undiscovered hidden ones stay "???".
+   - **Achievements as a badge grid** (built), like Cookie Clicker: one large grid with a square per tier, all 122 in catalog order, in a dialog that fits a laptop screen without scrolling. Earned squares show the achievement's icon (a producer's own icon for its tiers) in a color that climbs the Poké Ball ladder by tier: red, blue, amber, green, cyan, pink, then Master Ball purple. Unearned squares show a faint "?". Hovering a square shows its name, description and progress; undiscovered hidden ones stay "???".
    - **A wider stats dialog** (built), so it doesn't scroll: lifetime stats on the left, franchise progress on the right (locations, producers owned, items stocked, upgrades, League wins and achievements, each out of its Kanto total). Below them, two small grids in the same square style as the achievements: every upgrade (bought ones in color, the rest "?", with name, effect, cost and what unlocks it on hover) and every Kanto item (stocked ones as sprites, the rest "?", with bonus and cost on hover). Producer upgrades show their producer's icon.
    - Rough spots found while playtesting.
 5. **Sounds and animations:**
@@ -354,7 +355,7 @@ The register, thirteen producers (Helping Hand, Delivery Bike, Vending Machine, 
 
 - One franchise-wide producer list; each row has ×1 / ×10 / Max, how many you own and ₽/s each.
 - The route map shows the franchise's reach; a card under the register offers the next location (Viridian through Indigo Plateau) and goes away once all of Kanto is open. The League card takes its place.
-- Achievements (108 tiers): one per producer for owning 1 / 25 / 50 / 100 / 250 / 500 / 1,000, plus customers served, total earned, every register upgrade, the five League wins, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly seven tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
+- Achievements (122 tiers): one per producer for owning 1 / 25 / 50 / 100 / 250 / 500 / 1,000, plus customers served, total earned, income per second, items stocked, every register upgrade, upgrades bought, the five League wins, and the hidden Idle Hands, Eevee and its three evolutions. A new producer needs exactly seven tier names in `PRODUCER_TIER_NAMES`; the type won't compile otherwise. Location achievements come later.
 
   | Producer | 1 | 25 | 50 | 100 | 250 | 500 | 1,000 |
   |---|---|---|---|---|---|---|---|

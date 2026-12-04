@@ -1,8 +1,11 @@
 import {
+  CircleArrowUpIcon,
   CircleDollarSignIcon,
   CloudMoonIcon,
   FlameIcon,
+  GaugeIcon,
   type LucideIcon,
+  PackageIcon,
   PawPrintIcon,
   ReceiptIcon,
   TrophyIcon,
@@ -16,7 +19,10 @@ import type { GeneralAchievementId } from '@/game/achievements'
 export const GENERAL_ICONS: Record<GeneralAchievementId, LucideIcon> = {
   customersServed: UsersIcon,
   totalEarned: CircleDollarSignIcon,
+  income: GaugeIcon,
+  itemsStocked: PackageIcon,
   allRegisterUpgrades: ReceiptIcon,
+  upgradesBought: CircleArrowUpIcon,
   league: TrophyIcon,
   idleHands: CloudMoonIcon,
   eevee: PawPrintIcon,

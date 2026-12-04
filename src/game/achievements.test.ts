@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest'
 import {
   ACHIEVEMENTS,
   checkAchievements,
+  formatProgress,
   PRODUCER_GOALS,
   tiersReached,
   TOTAL_ACHIEVEMENT_TIERS,
 } from './achievements'
-import { PRODUCERS } from './producers'
+import { producerById, PRODUCERS } from './producers'
+import { PRODUCER_UPGRADES } from './producerUpgrades'
+import { KANTO_STOCK } from './stocking'
 import { emptyProducers, initialState } from './store'
+import { REGISTER_UPGRADES } from './upgrades'
 
 const CUSTOMERS = ACHIEVEMENTS.find((achievement) => achievement.id === 'customersServed')!
 
@@ -27,7 +31,7 @@ describe('achievement data', () => {
   })
 
   it('counts every tier in the total', () => {
-    expect(TOTAL_ACHIEVEMENT_TIERS).toBe(108)
+    expect(TOTAL_ACHIEVEMENT_TIERS).toBe(122)
   })
 })
 
@@ -125,5 +129,71 @@ describe('Idle Hands', () => {
     expect(checkAchievements({ ...base, stats: { ...base.stats, awayEarnings } }).idleHands).toBe(
       expected,
     )
+  })
+})
+
+describe('Income achievements', () => {
+  it.each([
+    [0, 0],
+    [9, 0],
+    [10, 1],
+    [999_999_999, 4],
+    [1e12, 7],
+  ])('at ₽%d a second is %i tiers', (income, expected) => {
+    const deliveryBike = income / producerById('deliveryBike').salesPerSecond
+    const producers = { ...emptyProducers(), deliveryBike }
+
+    expect(checkAchievements({ ...initialState(), producers }).income).toBe(expected)
+  })
+})
+
+describe('Stocking achievements', () => {
+  it.each([
+    [4, 0],
+    [5, 1],
+    [25, 3],
+    [43, 3],
+    [44, 4],
+  ])('with %i items stocked is %i tiers', (count, expected) => {
+    const stockedItems = KANTO_STOCK.slice(0, count).map((offer) => offer.item.id)
+
+    expect(checkAchievements({ ...initialState(), stockedItems }).itemsStocked).toBe(expected)
+  })
+
+  it('counts only Kanto items toward stocking every Kanto item', () => {
+    const kanto = KANTO_STOCK.slice(0, 43).map((offer) => offer.item.id)
+    const stockedItems = [...kanto, 'potion' as const]
+
+    expect(checkAchievements({ ...initialState(), stockedItems }).itemsStocked).toBe(3)
+  })
+})
+
+describe('formatProgress', () => {
+  const byId = (id: string) => ACHIEVEMENTS.find((achievement) => achievement.id === id)!
+
+  it.each([
+    ['customersServed', 1_500, '1,500'],
+    ['totalEarned', 1_500, '₽1,500'],
+    ['income', 2e6, '₽2.000 million/s'],
+  ])('shows %s progress of %d as %s', (id, amount, expected) => {
+    expect(formatProgress(byId(id), amount)).toBe(expected)
+  })
+})
+
+describe('Upgrades bought', () => {
+  it.each([
+    [0, 9, 0],
+    [6, 4, 1],
+    [17, 7, 1],
+    [17, 8, 2],
+    [17, 33, 3],
+  ])('with %i register and %i producer upgrades is %i tiers', (register, producer, expected) => {
+    const state = {
+      ...initialState(),
+      registerUpgrades: REGISTER_UPGRADES.map((upgrade) => upgrade.id).slice(0, register),
+      producerUpgrades: PRODUCER_UPGRADES.map((upgrade) => upgrade.id).slice(0, producer),
+    }
+
+    expect(checkAchievements(state).upgradesBought).toBe(expected)
   })
 })
