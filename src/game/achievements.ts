@@ -1,13 +1,20 @@
 import { type Eeveelution, EVOLUTIONS } from './eevee'
+import { incomePerSecond } from './economy'
+import { formatMoney } from './format'
 import { PRODUCERS, type Producer, type ProducerId } from './producers'
 import { totalEarned } from './stats'
+import { KANTO_STOCK } from './stocking'
 import type { GameState } from './store'
+import { upgradesOwned } from './upgradeOffers'
 import { REGISTER_UPGRADES } from './upgrades'
 
 export type AchievementId =
   | 'customersServed'
   | 'totalEarned'
+  | 'income'
+  | 'itemsStocked'
   | 'allRegisterUpgrades'
+  | 'upgradesBought'
   | 'league'
   | `${ProducerId}Owned`
   | 'idleHands'
@@ -20,16 +27,7 @@ export type AchievementId =
 export type GeneralAchievementId = Exclude<AchievementId, `${ProducerId}Owned`>
 
 export type AchievementCategory =
-  'register' | 'earnings' | 'upgrades' | 'producers' | 'league' | 'hidden'
-
-export const CATEGORY_LABELS: Record<AchievementCategory, string> = {
-  register: 'Register',
-  earnings: 'Earnings',
-  upgrades: 'Upgrades',
-  producers: 'Producers',
-  league: 'League',
-  hidden: 'Hidden',
-}
+  'register' | 'earnings' | 'stock' | 'upgrades' | 'producers' | 'league' | 'hidden'
 
 export interface AchievementTier {
   goal: number
@@ -43,6 +41,7 @@ export interface Achievement {
   category: AchievementCategory
   /** Set on the per-producer achievements. */
   producer?: ProducerId
+  unit?: 'money' | 'moneyPerSecond'
   tiers: AchievementTier[]
   progress: (state: GameState) => number
 }
@@ -205,6 +204,8 @@ function evolved(form: Eeveelution, name: string): Achievement {
   }
 }
 
+const KANTO_ITEM_IDS = new Set(KANTO_STOCK.map((offer) => offer.item.id))
+
 export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'customersServed',
@@ -244,7 +245,38 @@ export const ACHIEVEMENTS: Achievement[] = [
         description: 'Earn ₽100 million in total.',
       },
     ],
+    unit: 'money',
     progress: (state) => totalEarned(state.stats),
+  },
+  {
+    id: 'income',
+    category: 'earnings',
+    tiers: [
+      { goal: 10, name: 'Steady Trickle', description: 'Earn ₽10 a second.' },
+      { goal: 1_000, name: 'Brisk Business', description: 'Earn ₽1,000 a second.' },
+      { goal: 100_000, name: 'Cash Flow', description: 'Earn ₽100,000 a second.' },
+      { goal: 10e6, name: 'Pay Day', description: 'Earn ₽10 million a second.' },
+      { goal: 1e9, name: 'Amulet Coin', description: 'Earn ₽1 billion a second.' },
+      { goal: 100e9, name: 'Happy Hour', description: 'Earn ₽100 billion a second.' },
+      { goal: 1e12, name: 'Richest in Kanto', description: 'Earn ₽1 trillion a second.' },
+    ],
+    unit: 'moneyPerSecond',
+    progress: incomePerSecond,
+  },
+  {
+    id: 'itemsStocked',
+    category: 'stock',
+    tiers: [
+      { goal: 5, name: 'Shelf Life', description: 'Stock 5 items.' },
+      { goal: 10, name: 'Well Stocked', description: 'Stock 10 items.' },
+      { goal: 25, name: 'Department Store', description: 'Stock 25 items.' },
+      {
+        goal: KANTO_STOCK.length,
+        name: "Gotta Stock 'Em All",
+        description: 'Stock every item in Kanto.',
+      },
+    ],
+    progress: (state) => state.stockedItems.filter((itemId) => KANTO_ITEM_IDS.has(itemId)).length,
   },
   {
     id: 'allRegisterUpgrades',
@@ -257,6 +289,16 @@ export const ACHIEVEMENTS: Achievement[] = [
       },
     ],
     progress: (state) => state.registerUpgrades.length,
+  },
+  {
+    id: 'upgradesBought',
+    category: 'upgrades',
+    tiers: [
+      { goal: 10, name: 'Tune-Up', description: 'Buy 10 upgrades.' },
+      { goal: 25, name: 'Overhaul', description: 'Buy 25 upgrades.' },
+      { goal: 50, name: 'State of the Art', description: 'Buy 50 upgrades.' },
+    ],
+    progress: upgradesOwned,
   },
   ...PRODUCERS.map(producerOwned),
   {
@@ -281,6 +323,7 @@ export const ACHIEVEMENTS: Achievement[] = [
         description: 'Earn ₽1 million while you were away.',
       },
     ],
+    unit: 'money',
     progress: (state) => state.stats.awayEarnings,
   },
   {
@@ -307,6 +350,17 @@ export function emptyAchievements(): EarnedAchievements {
   return Object.fromEntries(
     ACHIEVEMENTS.map((achievement) => [achievement.id, 0]),
   ) as EarnedAchievements
+}
+
+/** A progress amount as shown on a badge: ₽ for money, ₽…/s for income. */
+export function formatProgress(achievement: Achievement, amount: number): string {
+  if (!achievement.unit) {
+    return formatMoney(amount)
+  }
+
+  const perSecond = achievement.unit === 'moneyPerSecond' ? '/s' : ''
+
+  return `₽${formatMoney(amount)}${perSecond}`
 }
 
 export function tiersReached(achievement: Achievement, progress: number): number {
